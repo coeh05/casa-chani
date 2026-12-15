@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Chani</title>
+<meta name="claude:search" content="Página de una casa vacacional llamada Casa Chani en Barra de Potosí, Guerrero. Muestra galería de fotos por espacio, servicios, reglas, playas cercanas, cómo llegar y un formulario para elegir días, huéspedes y mascotas y pedir cotización por WhatsApp. Suena oleaje mientras se ven las fotos y se puede silenciar. Estilo playero en crema, azul marino y dorado.">
+<meta name="description" content="Casa completa para 8 huéspedes (grupos más grandes, previa consulta) en Barra de Potosí, Guerrero, con la playa a unos pasos por acceso público y las enramadas de tres playas a pocos minutos en carro. 3 recámaras, 2 baños, cocina interior, cocina exterior con asador y terraza.">
+<meta name="theme-color" content="#faf2ed">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--crema:#faf2ed;--arena:#f1e2d3;--linea:#dfcab4;--navy:#0f2a44;--navy2:#173a5b;--suave:#48596a;--oro:#8a5a12;--luz:#ecc484;--blanco:#fff;
+--serif:'Cormorant Garamond',Georgia,serif;--lado:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--crema);color:var(--navy);font:400 17px/1.6 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0}ul{list-style:none}fieldset{border:0}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2.2rem,4.6vw,3.25rem)}h3{font-size:1.7rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.noche :focus-visible{outline-color:var(--luz)}
+svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.banda{padding:clamp(60px,8vw,108px) var(--lado)}
+.ancho{max-width:1200px;margin-inline:auto}
+.noche{background:var(--navy);color:#fff}
+.lead{font-size:1.16rem;color:var(--suave);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border:2px solid transparent;border-radius:40px;font:700 1rem/1.2 'Nunito Sans',system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.btn svg.i{width:21px;height:21px}
+.oro{background:var(--oro);color:#fff}.oro:hover{background:#6f470b}
+.luz{background:var(--luz);color:var(--navy)}.luz:hover{background:#f7d9a6}
+.borde{border-color:var(--navy);color:var(--navy)}.borde:hover{background:var(--navy);color:#fff}
+.noche .borde{border-color:#ffffffa6;color:#fff}.noche .borde:hover{background:#fff;color:var(--navy)}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.salta{position:absolute;left:-999px}.salta:focus{left:12px;top:12px;z-index:30;background:#fff;padding:12px 18px;border-radius:8px}
+
+/* Encabezado */
+.barra{position:sticky;top:0;z-index:20;background:var(--crema);border-bottom:1px solid var(--linea);padding:8px var(--lado)}
+.barra .ancho{display:flex;align-items:center;gap:20px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.marca img{width:39px;height:52px}
+.marca b{font:700 1.45rem/1 var(--serif);letter-spacing:.1em;white-space:nowrap}
+.menu{display:flex;gap:4px}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-weight:600;font-size:1rem;text-decoration:none;border-radius:30px;transition:background-color .2s}
+.menu a:hover{background:var(--arena)}
+.barra .btn{min-height:44px;padding:8px 22px}
+.abre{display:none;width:44px;height:44px;border:0;background:none;color:var(--navy);padding:0;cursor:pointer;place-items:center;border-radius:50%}
+@media(max-width:900px){
+.barra .ancho{gap:8px}.abre{display:grid}
+.menu{display:none;position:absolute;inset:100% 0 auto;flex-direction:column;gap:0;background:var(--crema);border-bottom:1px solid var(--linea);padding:8px var(--lado) 16px}
+.menu.ver{display:flex}.menu a{min-height:52px;padding:0;border-radius:0;font-size:1.1rem}.menu a+a{border-top:1px solid var(--linea)}.menu a:hover{background:none}}
+@media(max-width:420px){.marca b{font-size:1.15rem;letter-spacing:.06em}.marca{gap:8px}.marca img{width:33px;height:44px}.barra .btn{padding:8px 16px}}
+
+/* Portada */
+.portada{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(780px,calc(100svh - 69px))}
+.portada .txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:56px 5vw 130px max(var(--lado),calc((100vw - 1200px)/2))}
+.portada h1{font-size:clamp(3.3rem,7.4vw,6.4rem);line-height:.95}
+.portada p{font-size:1.25rem;line-height:1.5;color:#e4ebf1;max-width:34ch}
+.portada .lugar{display:flex;gap:9px;align-items:center;color:var(--luz);font-weight:600;font-size:1.05rem}
+.portada .foto{position:relative}
+.portada .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 42%}
+.ola{position:absolute;left:0;bottom:-2px;width:100%;height:clamp(44px,7vw,96px);display:block;pointer-events:none}
+@media(max-width:760px){
+.portada{grid-template-columns:minmax(0,1fr);min-height:0}
+.portada .foto{order:-1;height:min(54svh,460px)}
+.portada .txt{padding:34px var(--lado) 84px;gap:15px}.portada p{font-size:1.12rem}.portada .botones{margin-top:6px}}
+
+/* La casa */
+.casa{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,84px);align-items:center}
+.casa h2{margin-bottom:18px}
+.cifras{margin-top:34px;border-top:1px solid var(--linea)}
+.cifras div{display:grid;grid-template-columns:2.2ch minmax(0,1fr);column-gap:20px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.cifras dt{font:700 3rem/1 var(--serif);color:var(--oro);font-variant-numeric:lining-nums}
+.cifras b{display:block;font-size:1.1rem;line-height:1.35}.cifras span{color:var(--suave)}
+.duo{position:relative;padding:0 0 18% 14%}
+.duo img{border-radius:18px;object-fit:cover}
+.duo .a{width:100%;aspect-ratio:4/5}
+.duo .b{position:absolute;left:0;bottom:0;width:62%;aspect-ratio:7/5;border:8px solid var(--crema);border-radius:24px}
+@media(max-width:820px){.casa{grid-template-columns:minmax(0,1fr)}.duo{max-width:520px}}
+
+/* Galería */
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px 40px;margin-bottom:28px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:44px;padding:8px 18px;border:1.5px solid var(--oro);border-radius:30px;background:none;color:var(--navy);font:600 1rem 'Nunito Sans',system-ui,sans-serif;cursor:pointer;transition:background-color .2s}
+.filtros button:hover{background:#fff8}.filtros button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:14px}
+.gal button{position:relative;display:block;width:100%;height:100%;aspect-ratio:3/4;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--navy);cursor:zoom-in;color:#fff}
+.gal button.h{grid-column:span 2;aspect-ratio:auto}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gal button:hover img{transform:scale(1.04)}
+.gal span{position:absolute;inset:auto 0 0;padding:44px 16px 13px;background:linear-gradient(#0f2a4400,#0f2a44e0);font:600 1rem/1.3 'Nunito Sans',system-ui,sans-serif;text-align:left}
+.gal button:focus-visible{outline-offset:3px}
+.gal button[hidden]{display:none}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal button.h{aspect-ratio:7/5}}
+@media(max-width:560px){.gal{gap:10px}.gal span{padding:36px 11px 10px;font-size:.94rem}}
+
+/* Visor */
+.visor{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#091b2d;color:#fff;overflow:hidden}
+.visor[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.visor header,.visor footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px}
+.visor footer{justify-content:center;min-height:60px;font-size:1.05rem;text-align:center}
+.visor .marco{display:grid;place-items:center;min-height:0;padding:0 76px;touch-action:pan-y pinch-zoom}
+.visor .marco img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:8px}
+.red{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#ffffff24;color:#fff;cursor:pointer;transition:background-color .2s}
+.red:hover{background:#ffffff45}.visor :focus-visible{outline-color:var(--luz)}
+.visor .ant,.visor .sig{position:absolute;top:calc(50% - 24px)}.ant{left:14px}.sig{right:14px}
+@media(max-width:640px){.visor .marco{padding:0 8px}.visor .ant,.visor .sig{top:auto;bottom:8px}.visor footer{min-height:64px;padding-inline:74px}}
+
+/* Servicios */
+.serv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);margin-top:38px;align-items:start}
+.serv h3{margin-bottom:10px}.serv h3:not(:first-child){margin-top:38px}
+.lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.lista li{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--linea);line-height:1.35}
+.lista svg{color:var(--oro)}
+.reglas{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(26px,3.2vw,40px)}
+.reglas li{display:flex;gap:14px;padding:14px 0;line-height:1.45}.reglas li+li{border-top:1px solid #ffffff2b}.reglas li:last-child{padding-bottom:0}
+.reglas svg{color:var(--luz)}
+@media(max-width:900px){.serv{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.lista{grid-template-columns:minmax(0,1fr)}}
+
+/* Ubicación */
+.ubi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--arena)}
+.ubi .foto{position:relative;min-height:600px}
+.ubi .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ubi .txt{padding:clamp(56px,7vw,100px) max(var(--lado),calc((100vw - 1200px)/2)) clamp(56px,7vw,100px) clamp(28px,5vw,76px);align-self:center}
+.ubi .lead{margin:16px 0 26px}
+.playas{border-top:1px solid #cdb18f;margin-bottom:32px}
+.playas li{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #cdb18f}
+.playas svg{color:var(--oro)}.playas b{font-size:1.1rem}.playas span{margin-left:auto;text-align:right;color:var(--suave)}
+@media(max-width:820px){.ubi{grid-template-columns:minmax(0,1fr)}.ubi .foto{min-height:0;height:min(90vw,480px)}.ubi .txt{padding:48px var(--lado) 60px}}
+@media(max-width:1100px){.playas li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 14px;padding:12px 0;line-height:1.4}.playas svg{grid-row:span 2}.playas span{margin:0;text-align:left}}
+.vistas{grid-column:1/-1;display:flex;gap:14px;width:100%;max-width:calc(1200px + 2*var(--lado));margin-inline:auto;padding:clamp(28px,4vw,56px) var(--lado) clamp(56px,7vw,96px)}
+.vistas button{position:relative;flex:var(--a) 1 0;aspect-ratio:var(--a);padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--navy);cursor:zoom-in}
+.vistas img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}.vistas button:hover img{transform:scale(1.04)}
+@media(max-width:820px){.vistas{padding-top:0}}
+@media(max-width:560px){.vistas{flex-wrap:wrap;gap:10px}.vistas button:first-child{flex:1 0 100%}}
+
+/* Botón de sonido */
+.sonido{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:19;display:grid;place-items:center;width:50px;height:50px;padding:0;border:2px solid var(--luz);border-radius:50%;background:var(--navy);color:var(--luz);cursor:pointer;transition:background-color .2s}
+.sonido:hover{background:var(--navy2)}
+
+/* Reservar */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.res .lead{color:#dbe4ec;margin:18px 0 30px}
+.vias{border-top:1px solid #ffffff33}
+.vias li{display:flex;align-items:center;gap:15px;min-height:62px;padding:9px 0;border-bottom:1px solid #ffffff33}
+.vias svg{color:var(--luz)}.vias a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;text-decoration-color:#ffffff80}.vias a:hover{text-decoration-color:#fff}
+form{background:var(--crema);color:var(--navy);border-radius:24px;padding:clamp(22px,3.4vw,42px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+form :focus-visible{outline-color:var(--oro)!important}
+form h3,form .todo{grid-column:1/-1}
+label.c{display:block;font-weight:700}
+label.c input,label.c select{display:block;width:100%;height:52px;margin-top:6px;padding:0 14px;border:1.5px solid #a98b68;border-radius:12px;background-color:#fff;color:var(--navy);font:400 1rem 'Nunito Sans',system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+label.c input::-webkit-date-and-time-value{text-align:left}
+label.c select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2a44' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;padding-right:38px}
+label.c input[aria-invalid=true]{border-color:#a3271b;box-shadow:0 0 0 1px #a3271b}
+label.c select[aria-invalid=true]{border-color:#a3271b;box-shadow:0 0 0 1px #a3271b}
+.avisos{border-block:1px solid var(--linea);padding:8px 0}
+.avisos li{display:flex;align-items:center;gap:13px;padding:7px 0;line-height:1.4;font-weight:600}.avisos svg{color:var(--oro)}
+.tambien{font-weight:700;margin-bottom:12px}
+.nota{font-size:1rem;color:var(--suave)}.nota.mal{color:#a3271b;font-weight:700}
+form .btn{width:100%}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){form{grid-template-columns:minmax(0,1fr)}}
+
+.pie{padding:52px var(--lado) 44px;text-align:center}
+.pie img{width:84px;margin:0 auto 12px}
+.pie .te{font:400 2.7rem/1.1 'Sacramento',cursive;color:var(--oro)}
+.pie p+p{margin-top:8px;color:var(--suave)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M2.500 9a14 14 0 0 1 19 0M5.700 12.500a9.200 9.200 0 0 1 12.600 0M8.900 16a4.500 4.500 0 0 1 6.200 0M12 19.500h.01"/></symbol>
+<symbol id="aire" viewBox="0 0 24 24"><rect x="2.500" y="4" width="19" height="8" rx="2"/><path d="M6 9h12M7 15.500c0 2-2 2-2 4M12 15.500v4M17 15.500c0 2 2 2 2 4"/></symbol>
+<symbol id="tele" viewBox="0 0 24 24"><rect x="2.500" y="4.500" width="19" height="12.500" rx="2"/><path d="M8 20.500h8"/></symbol>
+<symbol id="lava" viewBox="0 0 24 24"><rect x="4" y="2.500" width="16" height="19" rx="2"/><circle cx="12" cy="13.500" r="4.500"/><path d="M7 6h.01M10 6h3M8 14c1.300-1.200 2.700 1.200 4 0s2.700 1.200 4 0"/></symbol>
+<symbol id="auto" viewBox="0 0 24 24"><path d="M3 17v-4.500l2.200-5.700A2 2 0 0 1 7 5.500h10a2 2 0 0 1 1.800 1.300L21 12.500V17ZM3 12.500h18M5 17v2.500M19 17v2.500M6.500 14.800h1.500M16 14.800h1.500"/></symbol>
+<symbol id="ducha" viewBox="0 0 24 24"><path d="M4 21V6.500a3.500 3.500 0 0 1 7 0V8M6.500 11.500a4.500 4.500 0 0 1 9 0ZM8 15v1M11 15v1M14 15v1M8 19v1M11 19v1M14 19v1"/></symbol>
+<symbol id="refri" viewBox="0 0 24 24"><rect x="5.500" y="2.500" width="13" height="19" rx="2"/><path d="M5.500 9.500h13M9 5.500v1.500M9 12.500v3"/></symbol>
+<symbol id="cafe" viewBox="0 0 24 24"><path d="M4 9.500h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 11h1.500a2.500 2.500 0 0 1 0 5H17M8 3v3M13 3v3"/></symbol>
+<symbol id="olla" viewBox="0 0 24 24"><path d="M4.500 10h15v7a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3ZM2 12.500h2.500M19.500 12.500H22M6 10c0-2.500 2.500-4 6-4s6 1.500 6 4M12 6V4"/></symbol>
+<symbol id="fuego" viewBox="0 0 24 24"><path d="M3.500 10.500h17a8.500 6 0 0 1-17 0ZM8.500 16 6 21.500M15.500 16l2.500 5.500M8 7.500c0-2 1.500-2 1.500-4M12 7.500c0-2 1.500-2 1.500-4M16 7.500c0-2 1.500-2 1.500-4"/></symbol>
+<symbol id="bolsa" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.500H6ZM9 10.500V7a3 3 0 0 1 6 0v3.500"/></symbol>
+<symbol id="gente" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.200a6.500 6.500 0 0 1 3.500 5.800"/></symbol>
+<symbol id="pata" viewBox="0 0 24 24"><ellipse cx="5" cy="11" rx="1.800" ry="2.300"/><ellipse cx="9.300" cy="6.300" rx="1.800" ry="2.500"/><ellipse cx="14.700" cy="6.300" rx="1.800" ry="2.500"/><ellipse cx="19" cy="11" rx="1.800" ry="2.300"/><path d="M12 11.500c-2.500 0-5.500 3.500-5.500 6 0 3 3.500 2 5.500 2s5.500 1 5.500-2c0-2.500-3-6-5.500-6Z"/></symbol>
+<symbol id="nofumar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M5.300 5.300l13.400 13.400M6.500 13.500h4.500M14.500 13.500h3v-2.500h-4.500"/></symbol>
+<symbol id="nofiesta" viewBox="0 0 24 24"><path d="M9 17.500V6l10-2v4M3 3l18 18M19 12.500v2.500"/><circle cx="6.500" cy="17.500" r="2.500"/></symbol>
+<symbol id="camara" viewBox="0 0 24 24"><path d="m3.500 7.500 13-3.500 2 7-13 3.500ZM18 8.500l2.500-.7.800 2.700-2.500.7M9.500 13.500l1 4H4M4 14.500v6"/></symbol>
+<symbol id="ola" viewBox="0 0 24 24"><path d="M2 8.500c3.300-3 6.700 3 10 0s6.700 3 10 0M2 14.500c3.300-3 6.700 3 10 0s6.700 3 10 0"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M5 3.500h3.500l2 5-2.300 1.700a12 12 0 0 0 5.600 5.600l1.700-2.300 5 2V19a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.700 2 2 0 0 1 5 3.500Z"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M15 7.500h-1a2 2 0 0 0-2 2v12M9.300 13h5"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M3.500 20.500 4.800 16A8.500 8.500 0 1 1 8 19.200ZM8.500 10.500h7M8.500 13.500h4.500"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="izq" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+<symbol id="der" viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></symbol>
+<symbol id="suena" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/></symbol>
+<symbol id="calla" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+<symbol id="tres" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
+
+<a class="salta" href="#contenido">Saltar al contenido</a>
+<div class="barra"><div class="ancho">
+<a class="marca" href="#inicio" aria-label="Casa Chani, inicio"><img src="img/logo.png" alt="" width="297" height="395"><b>CASA CHANI</b></a>
+<nav class="menu" id="menu" aria-label="Secciones"><a href="#casa">La casa</a><a href="#galeria">Galería</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></nav>
+<a class="btn oro" href="#reservar">Reservar</a>
+<button class="abre" id="abre" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="i" aria-hidden="true"><use href="#tres"/></svg></button>
+</div></div>
+
+<main id="contenido">
+<section class="portada noche" id="inicio">
+<div class="txt">
+<h1>Casa Chani</h1>
+<p>Tu refugio cerca del mar<br>Descansa · Disfruta · Conecta</p>
+<div class="lugar"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Barra de Potosí, Guerrero</div>
+<div class="botones"><a class="btn luz" href="#reservar">Quiero reservar</a><a class="btn borde" href="#galeria">Ver fotos</a></div>
+</div>
+<div class="foto"><img src="img/exterior-2.jpg" alt="Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava" width="720" height="960" fetchpriority="high"></div>
+<svg class="ola" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#b98330" d="M0 52C240 4 420 8 700 46s480 38 740-8v58H0Z"/><path fill="#faf2ed" d="M0 64C240 14 430 20 710 56s480 34 730-8v48H0Z"/></svg>
+</section>
+
+<section class="banda" id="casa"><div class="ancho casa">
+<div>
+<h2>Tu casa en la costa</h2>
+<p class="lead">Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.</p>
+<dl class="cifras">
+<div><dt>8</dt><dd><b>huéspedes</b><span>casa completa; grupos más grandes, previa consulta</span></dd></div>
+<div><dt>3</dt><dd><b>recámaras</b><span>cama matrimonial en cada una, más sofás</span></dd></div>
+<div><dt>2</dt><dd><b>baños completos</b><span>con agua caliente</span></dd></div>
+<div><dt>2</dt><dd><b>cocinas equipadas</b><span>una interior y una exterior privada con asador</span></dd></div>
+<div><dt>3</dt><dd><b>playas con enramadas</b><span>a pocos minutos en carro</span></dd></div>
+</dl>
+</div>
+<div class="duo"><img class="a" src="img/sala-1.jpg" alt="Sala y comedor con techo de madera y mesa de tronco" width="720" height="960" loading="lazy"><img class="b" src="img/terraza.jpg" alt="Terraza de noche con luces colgantes y mesa larga" width="720" height="515" loading="lazy"></div>
+</div></section>
+
+<section class="banda" id="galeria" style="background:var(--arena)"><div class="ancho">
+<div class="cab"><h2>Galería</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos por espacio"></div></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<section class="banda" id="servicios"><div class="ancho">
+<h2>Lo que encuentras</h2>
+<div class="serv">
+<div>
+<h3>Comodidades</h3>
+<ul class="lista">
+<li><svg class="i" aria-hidden="true"><use href="#wifi"/></svg>Wifi y área para trabajar</li>
+<li><svg class="i" aria-hidden="true"><use href="#aire"/></svg>Aire acondicionado y ventiladores de techo</li>
+<li><svg class="i" aria-hidden="true"><use href="#tele"/></svg>Televisión</li>
+<li><svg class="i" aria-hidden="true"><use href="#lava"/></svg>Lavadora</li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg>Estacionamiento gratuito</li>
+<li><svg class="i" aria-hidden="true"><use href="#ducha"/></svg>Regadera exterior</li>
+</ul>
+<h3>Cocinas</h3>
+<ul class="lista">
+<li><svg class="i" aria-hidden="true"><use href="#olla"/></svg>Cocina interior equipada con ollas, sartenes, platos y cubiertos</li>
+<li><svg class="i" aria-hidden="true"><use href="#fuego"/></svg>Cocina exterior privada con chimenea, asador, barra y comedor al aire libre</li>
+<li><svg class="i" aria-hidden="true"><use href="#refri"/></svg>Refrigerador y congelador</li>
+<li><svg class="i" aria-hidden="true"><use href="#cafe"/></svg>Cafetera de filtro</li>
+<li><svg class="i" aria-hidden="true"><use href="#bolsa"/></svg>Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada</li>
+</ul>
+</div>
+<div class="reglas">
+<h3>Reglas de la casa</h3>
+<ul>
+<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg>Capacidad para 8 huéspedes; grupos más grandes, previa consulta</li>
+<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg>Somos pet friendly, pero se tiene que llegar a un acuerdo</li>
+<li><svg class="i" aria-hidden="true"><use href="#nofumar"/></svg>No fumar ni vapear</li>
+<li><svg class="i" aria-hidden="true"><use href="#nofiesta"/></svg>No fiestas ni eventos</li>
+<li><svg class="i" aria-hidden="true"><use href="#aire"/></svg>El aire acondicionado no se usa todo el día (genera costo extra)</li>
+<li><svg class="i" aria-hidden="true"><use href="#camara"/></svg>Hay una cámara exterior hacia el patio principal</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="ubi" id="ubicacion">
+<div class="foto"><img src="img/exterior-1.jpg" alt="Entrada de la casa con palmeras y cielo naranja al atardecer" width="720" height="960" loading="lazy"></div>
+<div class="txt">
+<h2>Ubicación</h2>
+<p class="lead">Barra de Potosí, Guerrero, en la costa cercana a Zihuatanejo. La playa está a unos pasos de la casa por un acceso público, y las enramadas de las playas cercanas quedan a pocos minutos en carro:</p>
+<ul class="playas">
+<li><svg class="i" aria-hidden="true"><use href="#ola"/></svg><b>Playa a unos pasos</b><span>caminando, por acceso público</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b>Enramadas de Playa Barra de Potosí</b><span>2 minutos en carro</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b>Enramadas de Playa Blanca</b><span>5 minutos en carro</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b>Enramadas de Playa Larga</b><span>10 minutos en carro</span></li>
+</ul>
+<div class="botones"><a class="btn oro" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.5512268,-101.4375399" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Cómo llegar</a><a class="btn borde" href="https://maps.app.goo.gl/Zr1w5MAZ198fef4i9" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+</div>
+<div class="vistas" id="vistas"></div>
+</section>
+
+<section class="banda noche" id="reservar"><div class="ancho res">
+<div>
+<h2>Aparta tus fechas</h2>
+<p class="lead">Mándanos tus fechas de llegada y salida, y cuántas personas vienen. Con gusto te cotizamos.</p>
+<p class="tambien">También nos puedes contactar por:</p>
+<ul class="vias">
+<li><svg class="i" aria-hidden="true"><use href="#chat"/></svg><a href="https://wa.me/522205860641?text=Hola%2C%20quiero%20informes%20de%20Casa%20Chani" target="_blank" rel="noopener">WhatsApp</a></li>
+<li><svg class="i" aria-hidden="true"><use href="#ig"/></svg><span>Instagram: <b>Casa Chani</b></span></li>
+<li><svg class="i" aria-hidden="true"><use href="#fb"/></svg><a href="https://www.facebook.com/share/1CjTcm8ZWF/" target="_blank" rel="noopener"><span>Facebook: <b>Casa Chani</b></span></a></li>
+<li><svg class="i" aria-hidden="true"><use href="#tel"/></svg><a href="tel:+522205860641">Llamar: 220 586 0641</a></li>
+</ul>
+</div>
+<form id="forma" novalidate aria-label="Aparta tus fechas">
+<label class="c">Llegada<input type="date" id="llega" required aria-describedby="nota"></label>
+<label class="c">Salida<input type="date" id="sale" required aria-describedby="nota"></label>
+<label class="c">Huéspedes<select id="gente-n" required aria-describedby="nota"></select></label>
+<label class="c">Mascotas<input type="number" id="mascotas" min="0" step="1" value="0" inputmode="numeric" aria-describedby="nota"></label>
+<ul class="avisos todo">
+<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg>El precio se puede ajustar según la cantidad de huéspedes.</li>
+<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg>Somos pet friendly, pero se tiene que llegar a un acuerdo.</li>
+<li><svg class="i" aria-hidden="true"><use href="#bolsa"/></svg>Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.</li>
+</ul>
+<p class="nota todo" id="nota" aria-live="polite">Elige tus fechas y cuántos serán.</p>
+<a class="btn oro todo" id="enviar" href="https://wa.me/522205860641?text=Hola%2C%20quiero%20informes%20de%20Casa%20Chani" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>Enviar por WhatsApp</a>
+</form>
+</div></section>
+</main>
+
+<footer class="pie">
+<img src="img/logo.png" alt="Logo de Casa Chani" width="297" height="395" loading="lazy">
+<p class="te">Te esperamos ♡</p>
+<p>Casa Chani · Barra de Potosí, Guerrero</p>
+</footer>
+
+<button class="sonido" id="sonido" type="button" aria-label="Activar sonido" title="Activar sonido"><svg class="i" aria-hidden="true"><use href="#calla"/></svg></button>
+
+<dialog class="visor" id="visor" aria-label="Fotos de Casa Chani">
+<header><span id="cuenta"></span><button class="red" id="cierra" type="button" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></header>
+<div class="marco" id="marco"><img id="grande" alt=""></div>
+<footer id="titulo" aria-live="polite"></footer>
+<button class="red ant" id="ant" type="button" aria-label="Foto anterior"><svg class="i" aria-hidden="true"><use href="#izq"/></svg></button>
+<button class="red sig" id="sig" type="button" aria-label="Foto siguiente"><svg class="i" aria-hidden="true"><use href="#der"/></svg></button>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* Menú en celular */
+const menu=$('menu'),abre=$('abre');
+const verMenu=v=>{menu.classList.toggle('ver',v);abre.setAttribute('aria-expanded',v);abre.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú');abre.querySelector('use').setAttribute('href',v?'#x':'#tres')};
+abre.onclick=()=>verMenu(!menu.classList.contains('ver'));
+menu.onclick=e=>{if(e.target.closest('a'))verMenu(false)};
+document.addEventListener('click',e=>{if(!e.target.closest('.barra'))verMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('ver')){verMenu(false);abre.focus()}});
+
+/* Galería: [archivo, espacio, título, ¿horizontal?] */
+const fotos=[
+['exterior-2','Exterior','Fachada al atardecer'],['terraza','Exterior','Terraza de noche',1],['exterior-1','Exterior','Entrada'],
+['sala-1','Sala','Sala y comedor'],['sala-2','Sala','Recibidor'],
+['cocina','Cocina','Cocina interior'],
+['recamara-1','Recámaras','Recámara 1'],['recamara-2','Recámaras','Recámara 2'],['recamara-3','Recámaras','Recámara 3'],
+['bano-completo-1','Baños','Baño 1'],['bano-completo-2','Baños','Baño 2'],['area-de-lavado','Servicios','Área de lavado']];
+const gal=$('gal'),filtros=$('filtros'),visor=$('visor');
+let lista=fotos,n=0;
+gal.innerHTML=fotos.map(([f,,t,h],i)=>`<button type="button" data-i="${i}"${h?' class="h"':''} aria-label="Ampliar foto: ${t}"><img src="img/${f}.jpg" alt="" loading="lazy"><span>${t}</span></button>`).join('');
+filtros.innerHTML=['Todo',...new Set(fotos.map(f=>f[1]))].map((c,i)=>`<button type="button" aria-pressed="${!i}">${c}</button>`).join('');
+filtros.onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const c=b.textContent,todo=c==='Todo';
+  for(const x of filtros.children)x.setAttribute('aria-pressed',x===b);
+  lista=todo?fotos:fotos.filter(f=>f[1]===c);
+  for(const g of gal.children)g.hidden=!lista.includes(fotos[g.dataset.i]);
+};
+/* Vistas de Barra de Potosí: [archivo, , título, ancho/alto] */
+const barra=[['barra-1',,'Barra de Potosí',960/718],['barra-2',,'Barra de Potosí',704/436],['barra-3',,'Barra de Potosí',504/608]];
+const ruta=f=>`img/${f}.jpg`;
+const vistas=$('vistas');
+vistas.innerHTML=barra.map(([f,,t,a],i)=>`<button type="button" data-i="${i}" style="--a:${a.toFixed(3)}" aria-label="Ampliar vista ${i+1} de ${t}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+let serie=fotos;
+const pon=i=>{
+  n=(i+serie.length)%serie.length;
+  const [f,,t]=serie[n];
+  $('grande').src=ruta(f);$('grande').alt=t;
+  $('titulo').textContent=t;$('cuenta').textContent=`${n+1} de ${serie.length}`;
+};
+const amplia=(s,i)=>{serie=s;pon(i);visor.showModal();document.documentElement.style.overflow='hidden'};
+gal.onclick=e=>{const b=e.target.closest('button');if(b)amplia(lista,lista.indexOf(fotos[b.dataset.i]))};
+vistas.onclick=e=>{const b=e.target.closest('button');if(b)amplia(barra,+b.dataset.i)};
+visor.onclose=()=>{document.documentElement.style.overflow=''};
+$('cierra').onclick=()=>visor.close();
+$('ant').onclick=()=>pon(n-1);$('sig').onclick=()=>pon(n+1);
+visor.onkeydown=e=>{if(e.key==='ArrowLeft')pon(n-1);if(e.key==='ArrowRight')pon(n+1)};
+let x0=null,y0=0;
+$('marco').onclick=e=>{if(e.target===e.currentTarget)visor.close()};
+$('marco').addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+$('marco').addEventListener('touchend',e=>{
+  if(x0===null)return;
+  const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)pon(n+(dx<0?1:-1));
+},{passive:true});
+
+/* Cotización por WhatsApp */
+const llega=$('llega'),sale=$('sale'),gente=$('gente-n'),nota=$('nota'),enviar=$('enviar');
+gente.innerHTML='<option value="">Elige</option>'+Array.from({length:8},(_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('')+'<option value="mas">Más de 8 (a consultar)</option>';
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dia=s=>{const [a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const mas1=s=>{const d=dia(s);d.setDate(d.getDate()+1);return iso(d)};
+const bonita=s=>dia(s).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const falla=()=>{
+  const hoy=iso(new Date());
+  if(!llega.value)return[llega,'Elige tu fecha de llegada.'];
+  if(llega.value<hoy)return[llega,'La fecha de llegada ya pasó. Elige otra.'];
+  if(!sale.value)return[sale,'Elige tu fecha de salida.'];
+  if(sale.value<=llega.value)return[sale,'La salida debe ser después de la llegada.'];
+  if(!gente.value)return[gente,'Elige cuántos huéspedes serán.'];
+  if(!/^\d*$/.test(mascotas.value)||mascotas.validity.badInput)return[mascotas,'Escribe cuántas mascotas llevan, o 0 si no llevan.'];
+  return null;
+};
+const pinta=(estricto=false)=>{
+  const hoy=iso(new Date());
+  llega.min=hoy;sale.min=mas1(llega.value||hoy);
+  const f=falla(),visible=f&&(estricto||f[0].value);
+  for(const c of[llega,sale,gente,mascotas])c.setAttribute('aria-invalid',!!visible&&f[0]===c);
+  nota.classList.toggle('mal',!!visible);
+  if(f){nota.textContent=visible?f[1]:'Elige tus fechas y cuántos serán.';return f}
+  const noches=Math.round((dia(sale.value)-dia(llega.value))/864e5),grupo=gente.value==='mas',p=+gente.value,m=+mascotas.value;
+  const cuantas=`${noches} ${noches===1?'noche':'noches'}`,quienes=grupo?'más de 8 personas':`${p} ${p===1?'persona':'personas'}`;
+  nota.textContent=`${cuantas}, ${quienes}${m?`, ${m} ${m===1?'mascota':'mascotas'}`:''}.`;
+  enviar.href='https://wa.me/522205860641?text='+encodeURIComponent(
+    `Hola, quiero informes de Casa Chani.\n\nLlegada: ${bonita(llega.value)}\nSalida: ${bonita(sale.value)} (${cuantas})\nHuéspedes: ${grupo?'más de 8 (quisiera consultar si es posible)':p}\nMascotas: ${m||'no llevamos'}`);
+  return null;
+};
+const mascotas=$('mascotas'),forma=$('forma');
+/* Sonido: oleaje de fondo y gotas al interactuar, todo generado aquí mismo.
+   El navegador solo permite sonar después del primer toque o clic. */
+const VOL_MAR=.4,VOL_TOQUE=.07,Audio_=window.AudioContext||window.webkitAudioContext,bSon=$('sonido');
+let ac=null,mar,encendido=false,pausa;
+const guarda=v=>{try{localStorage.setItem('casachani-sonido',v)}catch{}};
+const apagadoAntes=()=>{try{return localStorage.getItem('casachani-sonido')==='no'}catch{return false}};
+/* Oleaje propio: ruido filtrado con olas que crecen, rompen y se retiran. Es un ciclo de 48 s que se repite sin corte. */
+const cargaMar=()=>{
+  const r=ac.sampleRate,DUR=48,n=DUR*r,f=3*r,b=ac.createBuffer(2,n,r);
+  /* olas: [segundo en que rompe, fuerza] */
+  const olas=[[4,.9],[13.5,.65],[21,1],[31,.55],[38.5,.85]];
+  for(let c=0;c<2;c++){
+    const x=new Float32Array(n+f);let grave=0,g2=0,medio=0,agudo=0,env=0,brillo=0,esp=0;
+    for(let i=0;i<n+f;i++){
+      if(i%64===0){
+        const t=(i/r+c*.35)%DUR;env=0;brillo=0;esp=0;
+        for(const [p,a] of olas){
+          const d=((t-p+DUR*1.5)%DUR)-DUR/2;
+          const sube=d<0?Math.exp(-d*d/5):Math.exp(-d/3.2);
+          env+=a*sube;brillo+=a*(d<0?Math.exp(-d*d/.5):Math.exp(-d/1.3));
+          if(d>0)esp+=a*(1-Math.exp(-d/.8))*Math.exp(-d/3);
+        }
+      }
+      const w=Math.random()*2-1;
+      grave+=(w-grave)*.012;g2+=(grave-g2)*.012;
+      medio+=(w-medio)*Math.min(.4,.04+brillo*.16);
+      agudo+=(w-agudo)*.55;
+      x[i]=g2*(1.6+env*1.4)+medio*(.05+env*.3)+(w-agudo)*esp*.07;
+    }
+    const d=b.getChannelData(c);d.set(x.subarray(0,n));
+    for(let i=0;i<f;i++)d[i]=x[i]*Math.sqrt(i/f)+x[n+i]*Math.sqrt(1-i/f);
+    let pico=0;for(let i=0;i<n;i++)pico=Math.max(pico,Math.abs(d[i]));
+    for(let i=0;i<n;i++)d[i]*=.7/pico;
+  }
+  const s=ac.createBufferSource();s.buffer=b;s.loop=true;
+  const g=ac.createGain(),ya=ac.currentTime;g.gain.setValueAtTime(0,ya);g.gain.linearRampToValueAtTime(1,ya+2.5);
+  s.connect(g).connect(mar);s.start();
+};
+const prepara=()=>{ac=new Audio_();mar=ac.createGain();mar.gain.value=0;mar.connect(ac.destination)};
+/* El oleaje suena solo mientras se ven las fotos: la galería, las vistas de Barra de Potosí o una foto ampliada */
+let viendo=false,cargado=false;
+const mezcla=()=>{
+  if(!ac)return;
+  const toca=encendido&&viendo;
+  if(toca&&!cargado){cargado=true;cargaMar()}
+  mar.gain.cancelScheduledValues(0);mar.gain.setTargetAtTime(toca?VOL_MAR:0,ac.currentTime,toca?1.1:encendido?.6:.18);
+};
+const enVista=new Set();
+const mira=()=>{const v=visor.open||enVista.size>0;if(v!==viendo){viendo=v;mezcla()}};
+const ojo=new IntersectionObserver(es=>{for(const e of es)enVista[e.isIntersecting?'add':'delete'](e.target);mira()},{rootMargin:'-30% 0px -30% 0px'});
+ojo.observe(gal);ojo.observe(vistas);
+new MutationObserver(mira).observe(visor,{attributes:true,attributeFilter:['open']});
+const pintaSon=()=>{const t=encendido?'Silenciar sonido':'Activar sonido';bSon.setAttribute('aria-label',t);bSon.title=t;bSon.querySelector('use').setAttribute('href',encendido?'#suena':'#calla')};
+const suena=v=>{
+  if(!Audio_)return;
+  clearTimeout(pausa);encendido=v;
+  if(v){if(!ac)prepara();ac.resume()}
+  else if(ac)pausa=setTimeout(()=>ac.suspend(),1200);
+  mezcla();pintaSon();
+};
+const gota=(tono=560)=>{
+  if(!encendido)return;
+  ac.resume().then(()=>{
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.005;
+    o.type='sine';o.frequency.setValueAtTime(tono,t);o.frequency.exponentialRampToValueAtTime(tono*1.75,t+.07);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(VOL_TOQUE,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.17);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2);
+  }).catch(()=>{});
+};
+if(!Audio_)bSon.hidden=true;
+bSon.addEventListener('click',()=>{suena(!encendido);guarda(encendido?'si':'no')});
+document.addEventListener('click',e=>{
+  if(!encendido&&!ac&&!e.target.closest('#sonido')&&!apagadoAntes())suena(true);
+  const b=e.target.closest('a,button');if(b)gota(b.closest('.gal,.vistas')?430:b.closest('.visor')?500:580);
+});
+forma.addEventListener('change',()=>gota(660));
+document.addEventListener('visibilitychange',()=>{if(ac&&encendido)document.hidden?ac.suspend():ac.resume()});
+
+forma.addEventListener('input',()=>pinta());
+forma.addEventListener('submit',e=>{e.preventDefault();enviar.click()});
+enviar.addEventListener('click',e=>{const f=pinta(true);if(f){e.preventDefault();f[0].focus()}});
+pinta();
+}
+</script>
+</body>
+</html>
