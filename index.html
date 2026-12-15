@@ -192,6 +192,10 @@ form .btn{width:100%}
 .pie img{width:84px;margin:0 auto 12px}
 .pie .te{font:400 2.7rem/1.1 'Sacramento',cursive;color:var(--oro)}
 .pie p+p{margin-top:8px;color:var(--suave)}
+.firma-pie{display:flex;align-items:center;justify-content:center;gap:14px}
+.firma-pie .ancla{flex:none;width:22px;height:22px;fill:none;stroke:var(--oro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:640px){.pie{padding-bottom:88px}}
+@media(max-width:420px){.firma-pie{gap:8px;font-size:.9rem}.firma-pie .ancla{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -225,6 +229,7 @@ form .btn{width:100%}
 <symbol id="suena" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/></symbol>
 <symbol id="calla" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM16 9.500l5 5M21 9.500l-5 5"/></symbol>
 <symbol id="tres" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="ancla" viewBox="0 0 24 24"><circle cx="12" cy="4.600" r="2.100"/><path d="M12 6.700V21M8 10.200h8M4.200 13.600c.4 4.300 3.700 7.400 7.800 7.400s7.400-3.100 7.800-7.400M2.600 15.400l1.600-1.800 1.900 1.500M21.400 15.400l-1.600-1.800-1.900 1.500"/></symbol>
 <symbol id="mundo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3 3.200 3 15.800 0 19M12 2.500c-3 3.200-3 15.800 0 19"/></symbol>
 </defs></svg>
 
@@ -255,12 +260,12 @@ form .btn{width:100%}
 
 <section class="banda" id="casa"><div class="ancho casa">
 <div>
-<h2 data-t>Tu casa en la costa</h2>
-<p class="lead" data-t>Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.</p>
+<h2 data-t>Tu lugar en la costa</h2>
+<p class="lead" data-t>Llega, suelta las maletas y date permiso de descansar. Casa Chani es una casa completa, solo para ti y tu grupo, con espacio para 6 huéspedes; si son más, escríbenos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, llegas en 2 minutos a las enramadas de Playa Barra de Potosí, en 5 minutos a las de Playa Blanca y en 10 minutos a las de Playa Larga.</p>
 <dl class="cifras">
 <div><dt>6</dt><dd><b data-t>huéspedes</b><span data-t>casa completa; grupos más grandes, previa consulta</span></dd></div>
 <div><dt>3</dt><dd><b data-t>recámaras</b><span data-t>cama matrimonial en cada una, más sofás</span></dd></div>
-<div><dt>2</dt><dd><b data-t>baños completos</b><span data-t>con agua caliente</span></dd></div>
+<div><dt>2</dt><dd><b data-t>baños completos</b><span data-t>el interior con agua caliente</span></dd></div>
 <div><dt>2</dt><dd><b data-t>cocinas equipadas</b><span data-t>una interior y una exterior privada con asador</span></dd></div>
 <div><dt>3</dt><dd><b data-t>playas con enramadas</b><span data-t>a pocos minutos en carro</span></dd></div>
 </dl>
@@ -357,7 +362,7 @@ form .btn{width:100%}
 <img src="img/logo.png" alt="Logo de Casa Chani" data-ta="alt" width="297" height="395" loading="lazy">
 <p class="te" data-t>Te esperamos ♡</p>
 <div class="idiomas-fila pie-idiomas" role="group" aria-label="Idioma" data-ta="aria-label"></div>
-<p>Casa Chani · Barra de Potosí, Guerrero</p>
+<p class="firma-pie"><svg class="ancla" aria-hidden="true"><use href="#ancla"/></svg><span>Casa Chani · Barra de Potosí, Guerrero</span><svg class="ancla" aria-hidden="true"><use href="#ancla"/></svg></p>
 </footer>
 
 <button class="sonido" id="sonido" type="button" aria-label="Activar sonido" title="Activar sonido"><svg class="i" aria-hidden="true"><use href="#calla"/></svg></button>
@@ -384,11 +389,11 @@ en:{
 'Donde el tiempo va más despacio.<br>Mar · Calma · Buenos momentos':'Where time slows down.<br>Sea · Calm · Good moments',
 'Quiero reservar':'Book your stay','Ver fotos':'See photos',
 'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'Casa Chani’s façade lit up at sunset, with palm trees and a gravel garden',
-'Tu casa en la costa':'Your home on the coast',
-'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrive, drop your bags and slow down. Casa Chani is an entire house for 6 guests; if your group is larger, just ask and we’ll work it out with you. The beach is just steps away through a public access, and by car you’re 2 minutes from the beachfront restaurants (enramadas) of Playa Barra de Potosí, 5 from those of Playa Blanca and 10 from those of Playa Larga.',
+'Tu lugar en la costa':'Your place on the coast',
+'Llega, suelta las maletas y date permiso de descansar. Casa Chani es una casa completa, solo para ti y tu grupo, con espacio para 6 huéspedes; si son más, escríbenos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, llegas en 2 minutos a las enramadas de Playa Barra de Potosí, en 5 minutos a las de Playa Blanca y en 10 minutos a las de Playa Larga.':'Arrive, drop your bags and give yourself permission to rest. Casa Chani is an entire house, just for you and your group, with room for 6 guests; if there are more of you, write to us and we’ll work it out together. The beach is just steps away through a public access, and by car you reach the beachfront restaurants (enramadas) of Playa Barra de Potosí in 2 minutes, those of Playa Blanca in 5 minutes and those of Playa Larga in 10 minutes.',
 'huéspedes':'guests','casa completa; grupos más grandes, previa consulta':'entire house; larger groups on request',
 'recámaras':'bedrooms','cama matrimonial en cada una, más sofás':'a double bed in each, plus sofas',
-'baños completos':'full bathrooms','con agua caliente':'with hot water',
+'baños completos':'full bathrooms','el interior con agua caliente':'the indoor one with hot water',
 'cocinas equipadas':'equipped kitchens','una interior y una exterior privada con asador':'one indoor and one private outdoor kitchen with grill',
 'playas con enramadas':'beaches with beachfront restaurants','a pocos minutos en carro':'a few minutes away by car',
 'Sala y comedor con techo de madera y mesa de tronco':'Living and dining room with a wooden ceiling and a log table',
@@ -440,11 +445,11 @@ fr:{
 'Donde el tiempo va más despacio.<br>Mar · Calma · Buenos momentos':'Là où le temps ralentit.<br>Mer · Calme · Bons moments',
 'Quiero reservar':'Je réserve','Ver fotos':'Voir les photos',
 'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'Façade de Casa Chani illuminée au coucher du soleil, avec palmiers et jardin de gravier',
-'Tu casa en la costa':'Votre maison sur la côte',
-'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrivez, posez vos valises et prenez votre temps. Casa Chani est une maison entière pouvant accueillir 6 personnes ; si votre groupe est plus grand, contactez-nous et nous trouverons une solution ensemble. La plage est à quelques pas par un accès public et, en voiture, vous êtes à 2 minutes des restaurants de plage (enramadas) de Playa Barra de Potosí, à 5 de ceux de Playa Blanca et à 10 de ceux de Playa Larga.',
+'Tu lugar en la costa':'Votre lieu sur la côte',
+'Llega, suelta las maletas y date permiso de descansar. Casa Chani es una casa completa, solo para ti y tu grupo, con espacio para 6 huéspedes; si son más, escríbenos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, llegas en 2 minutos a las enramadas de Playa Barra de Potosí, en 5 minutos a las de Playa Blanca y en 10 minutos a las de Playa Larga.':'Arrivez, posez vos valises et accordez-vous le droit de vous reposer. Casa Chani est une maison entière, rien que pour vous et votre groupe, avec de la place pour 6 personnes ; si vous êtes plus nombreux, écrivez-nous et nous verrons ensemble. La plage est à quelques pas par un accès public et, en voiture, vous rejoignez en 2 minutes les restaurants de plage (enramadas) de Playa Barra de Potosí, en 5 minutes ceux de Playa Blanca et en 10 minutes ceux de Playa Larga.',
 'huéspedes':'voyageurs','casa completa; grupos más grandes, previa consulta':'maison entière ; groupes plus grands sur demande',
 'recámaras':'chambres','cama matrimonial en cada una, más sofás':'un lit double dans chacune, plus des canapés',
-'baños completos':'salles de bains complètes','con agua caliente':'avec eau chaude',
+'baños completos':'salles de bains complètes','el interior con agua caliente':'celle de l’intérieur avec eau chaude',
 'cocinas equipadas':'cuisines équipées','una interior y una exterior privada con asador':'une intérieure et une extérieure privée avec barbecue',
 'playas con enramadas':'plages avec restaurants de plage','a pocos minutos en carro':'à quelques minutes en voiture',
 'Sala y comedor con techo de madera y mesa de tronco':'Salon et salle à manger avec plafond en bois et table en tronc',
@@ -497,11 +502,11 @@ zh:{
 'Donde el tiempo va más despacio.<br>Mar · Calma · Buenos momentos':'在这里，时光慢下来。<br>大海 · 宁静 · 美好时光',
 'Quiero reservar':'我要预订','Ver fotos':'查看照片',
 'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'日落时分灯光亮起的 Casa Chani 外观，棕榈树与碎石花园',
-'Tu casa en la costa':'您在海岸的家',
-'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'放下行李，放慢脚步。Casa Chani 是整栋出租的房屋，可入住 6 位客人；如果您的团队人数更多，欢迎咨询，我们一起商量。经公共通道步行几步即到海滩；开车 2 分钟可到 Barra de Potosí 海滩的海边餐棚（enramadas），5 分钟到 Playa Blanca 海滩，10 分钟到 Playa Larga 海滩。',
+'Tu lugar en la costa':'您在海岸的归处',
+'Llega, suelta las maletas y date permiso de descansar. Casa Chani es una casa completa, solo para ti y tu grupo, con espacio para 6 huéspedes; si son más, escríbenos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, llegas en 2 minutos a las enramadas de Playa Barra de Potosí, en 5 minutos a las de Playa Blanca y en 10 minutos a las de Playa Larga.':'放下行李，好好休息。Casa Chani 是整栋出租的房屋，只属于您和您的同伴，可入住 6 位客人；如果人数更多，请联系我们，一起商量。经公共通道步行几步即到海滩；开车 2 分钟可到 Barra de Potosí 海滩的海边餐棚（enramadas），5 分钟到 Playa Blanca 海滩，10 分钟到 Playa Larga 海滩。',
 'huéspedes':'位客人','casa completa; grupos más grandes, previa consulta':'整栋房屋；更大团队可咨询',
 'recámaras':'间卧室','cama matrimonial en cada una, más sofás':'每间一张双人床，另有沙发',
-'baños completos':'间完整浴室','con agua caliente':'有热水',
+'baños completos':'间完整浴室','el interior con agua caliente':'室内浴室有热水',
 'cocinas equipadas':'个设备齐全的厨房','una interior y una exterior privada con asador':'一个室内厨房，一个带烧烤炉的私人户外厨房',
 'playas con enramadas':'个有海边餐棚的海滩','a pocos minutos en carro':'开车几分钟即到',
 'Sala y comedor con techo de madera y mesa de tronco':'木质天花板的客厅与餐厅，配原木餐桌',
