@@ -203,6 +203,27 @@ form .btn{width:100%}
 .firma-pie .ancla{flex:none;width:22px;height:22px;fill:none;stroke:var(--oro);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:640px){.pie{padding-bottom:88px}}
 @media(max-width:420px){.firma-pie{gap:8px;font-size:.9rem}.firma-pie .ancla{width:18px;height:18px}}
+/* Cinta en movimiento */
+.cinta{position:relative;z-index:1;height:clamp(180px,18vw,250px);background:linear-gradient(var(--crema) 35%,var(--arena) 65%);overflow-x:clip}
+.cinta .tira{position:absolute;left:-6%;width:112%;top:50%;display:flex;overflow:hidden}
+.cinta .atras{transform:translateY(-50%) rotate(3.6deg);background:linear-gradient(90deg,#a8742c,#d9a650 30%,#e9c27a 50%,#d9a650 70%,#a8742c);padding:11px 0;box-shadow:0 12px 26px -16px #0f2a4499}
+.cinta .frente{transform:translateY(-50%) rotate(-2.4deg);background:linear-gradient(#173a5b,#0f2a44 60%,#0b2238);padding:16px 0;border-block:2px solid #b98330;box-shadow:0 20px 34px -22px #0f2a44b3}
+.cinta .frente::before{content:"";position:absolute;inset:5px 0;border-block:1px solid #ecc48440;pointer-events:none}
+.cinta .pista{display:flex;flex:none;width:max-content;animation:cinta-corre 48s linear infinite}
+.cinta .atras .pista{animation-duration:64s;animation-direction:reverse}
+.cinta .grupo{display:flex;align-items:center;flex:none;gap:clamp(22px,2.8vw,44px);padding-right:clamp(22px,2.8vw,44px)}
+.cinta .frente span{font:700 clamp(1.45rem,2.3vw,2.15rem)/1.1 var(--serif);color:#fff;white-space:nowrap;letter-spacing:.01em}
+.cinta .frente span.dorado{color:var(--luz)}
+.cinta .atras span{font:800 .8rem/1 'Nunito Sans',system-ui,sans-serif;letter-spacing:.34em;color:var(--navy);white-space:nowrap}
+.cinta .atras i{font-style:normal;color:#fff;font-size:.8rem}
+.cinta .ilu{width:clamp(46px,4.8vw,64px);height:clamp(46px,4.8vw,64px);flex:none;overflow:visible;filter:drop-shadow(0 7px 6px #00000059);animation:cinta-flota 3.4s ease-in-out infinite alternate}
+.cinta .ilu:nth-of-type(2n){animation-delay:-1.7s}.cinta .ilu:nth-of-type(3n){animation-duration:4.1s}
+.cinta:hover .frente .pista{animation-play-state:paused}
+@keyframes cinta-corre{to{transform:translateX(-50%)}}
+@keyframes cinta-flota{from{transform:translateY(4px) rotate(-7deg)}to{transform:translateY(-4px) rotate(7deg)}}
+@media(max-width:640px){.cinta{height:200px}.cinta .frente{padding:12px 0;transform:translateY(-50%) rotate(-4deg)}.cinta .atras{padding:9px 0;transform:translateY(-50%) rotate(7deg)}.cinta .atras span{font-size:.72rem}}
+@media(prefers-reduced-motion:reduce){.cinta .pista,.cinta .ilu{animation:none}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -282,6 +303,35 @@ form .btn{width:100%}
 </div>
 <div class="duo"><img class="a" src="img/sala-1.jpg" alt="Sala y comedor con techo de madera y mesa de tronco" data-ta="alt" width="720" height="960" loading="lazy"><img class="b" src="img/terraza.jpg" alt="Terraza de noche con luces colgantes y mesa larga" data-ta="alt" width="720" height="515" loading="lazy"></div>
 </div></section>
+
+<div class="cinta" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute"><defs>
+<radialGradient id="c3-sol" cx=".38" cy=".34" r=".72"><stop offset="0" stop-color="#fff6c9"/><stop offset=".35" stop-color="#ffd457"/><stop offset=".75" stop-color="#f4a81d"/><stop offset="1" stop-color="#c9700f"/></radialGradient>
+<linearGradient id="c3-rayo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#f0a020"/></linearGradient>
+<linearGradient id="c3-hoja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ff08a"/><stop offset=".5" stop-color="#4fbf6a"/><stop offset="1" stop-color="#1f7a4c"/></linearGradient>
+<linearGradient id="c3-tronco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0a868"/><stop offset=".55" stop-color="#b0723a"/><stop offset="1" stop-color="#6e4120"/></linearGradient>
+<linearGradient id="c3-arena" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6bf"/><stop offset="1" stop-color="#d9a865"/></linearGradient>
+<radialGradient id="c3-coco" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#c99063"/><stop offset=".55" stop-color="#7b4a26"/><stop offset="1" stop-color="#46260f"/></radialGradient>
+<radialGradient id="c3-concha" cx=".45" cy=".22" r=".85"><stop offset="0" stop-color="#fff3ea"/><stop offset=".45" stop-color="#ffc6a6"/><stop offset="1" stop-color="#e07a5c"/></radialGradient>
+<radialGradient id="c3-estrella" cx=".42" cy=".36" r=".7"><stop offset="0" stop-color="#ffd9b3"/><stop offset=".5" stop-color="#ff9a5c"/><stop offset="1" stop-color="#d4542a"/></radialGradient>
+<linearGradient id="c3-ola" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6ecfb"/><stop offset=".45" stop-color="#36a3dc"/><stop offset="1" stop-color="#155a98"/></linearGradient>
+<linearGradient id="c3-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#ead8b0"/></linearGradient>
+<symbol id="c3-i-sol" viewBox="0 0 64 64"><g fill="url(#c3-rayo)"><rect x="29.5" y="3" width="5" height="10" rx="2.5"/><rect x="29.5" y="3" width="5" height="10" rx="2.5" transform="rotate(45 32 31)"/><rect x="29.5" y="3" width="5" height="10" rx="2.5" transform="rotate(90 32 31)"/><rect x="29.5" y="3" width="5" height="10" rx="2.5" transform="rotate(135 32 31)"/><rect x="29.5" y="3" width="5" height="10" rx="2.5" transform="rotate(180 32 31)"/><rect x="29.5" y="3" width="5" height="10" rx="2.5" transform="rotate(225 32 31)"/><rect x="29.5" y="3" width="5" height="10" rx="2.5" transform="rotate(270 32 31)"/><rect x="29.5" y="3" width="5" height="10" rx="2.5" transform="rotate(315 32 31)"/></g><circle cx="32" cy="31" r="15" fill="url(#c3-sol)"/><ellipse cx="26.5" cy="25" rx="5.5" ry="3.4" fill="#fff" opacity=".6" transform="rotate(-32 26.5 25)"/></symbol>
+<symbol id="c3-i-palmera" viewBox="0 0 64 64"><path d="M12 60c3-7 37-7 40 0Z" fill="url(#c3-arena)"/><path d="M32 58c-1.500-12 0-24 4.500-35" fill="none" stroke="url(#c3-tronco)" stroke-width="6" stroke-linecap="round"/><path d="M29.800 51h5M29.600 45h5M30 39h5M31 33h5M32.500 27.500h4.500" stroke="#6b3f1c" stroke-width="1.2" opacity=".45"/><g fill="url(#c3-hoja)"><path d="M37 22C30 12 18 12 11 19c9-3 17-1 26 3Z"/><path d="M37 22c6-9 17-10 23-4-8-1-15 0-23 4Z"/><path d="M37 22c-4-8-1-16 5-20-1 7-2 13-5 20Z"/><path d="M37 22c-8-1-15 4-17 13 5-6 10-9 17-13Z"/><path d="M37 22c8 0 14 6 15 14-4-6-9-10-15-14Z"/></g><circle cx="34" cy="25" r="3.400" fill="url(#c3-coco)"/><circle cx="39.200" cy="25.600" r="3.400" fill="url(#c3-coco)"/><ellipse cx="22" cy="16" rx="5" ry="1.600" fill="#fff" opacity=".45" transform="rotate(-12 22 16)"/></symbol>
+<symbol id="c3-i-ola" viewBox="0 0 64 64"><path d="M5 51C5 32 18 15 37 15c12 0 21 8 21 18 0 7-6 11-12 9-5-2-5-9 0-11-3-4-9-5-14-2-7 4-9 15-5 22Z" fill="url(#c3-ola)"/><path d="M37 15c12 0 21 8 21 18 0 7-6 11-12 9 5-1 8-5 7-10-1-8-8-14-16-17Z" fill="#fff" opacity=".92"/><circle cx="56" cy="44" r="1.800" fill="#fff" opacity=".85"/><circle cx="52" cy="47.500" r="1.200" fill="#fff" opacity=".7"/><path d="M3 52c10-4 18 2 29-1s19-4 29 1v6H3Z" fill="#1d6fb3"/><path d="M3 52c10-4 18 2 29-1s19-4 29 1" fill="none" stroke="#bdf1ff" stroke-width="1.600" stroke-linecap="round" opacity=".8"/><ellipse cx="20" cy="28" rx="5" ry="2" fill="#fff" opacity=".4" transform="rotate(-40 20 28)"/></symbol>
+<symbol id="c3-i-coco" viewBox="0 0 64 64"><path d="M37 31 46 5l6 1.500" fill="none" stroke="#fff" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 31 46 5l6 1.500" fill="none" stroke="#e8505b" stroke-width="3.400" stroke-dasharray="3.500 3.500" stroke-linejoin="round"/><path d="M11 31c0 15 9.500 26 21 26s21-11 21-26Z" fill="url(#c3-coco)"/><ellipse cx="32" cy="31" rx="21" ry="5.500" fill="#fffaf0"/><ellipse cx="32" cy="31.500" rx="17" ry="3.800" fill="url(#c3-agua)"/><circle cx="15" cy="27" r="6.500" fill="#d9f27a" stroke="#7fb32f" stroke-width="1.800"/><path d="M15 21v12M9 27h12M10.800 22.800l8.400 8.400M19.200 22.800l-8.400 8.400" stroke="#9cc63f" stroke-width="1"/><ellipse cx="22" cy="42" rx="3" ry="7" fill="#fff" opacity=".22" transform="rotate(20 22 42)"/></symbol>
+<symbol id="c3-i-estrella" viewBox="0 0 64 64"><path d="M32 9 37.900 24.900 54.800 25.600 41.500 36.100 46.100 52.400 32 43 17.900 52.400 22.500 36.100 9.200 25.600 26.100 24.900Z" fill="url(#c3-estrella)" stroke="#f08a4f" stroke-width="5" stroke-linejoin="round"/><g fill="#ffe6cc" opacity=".85"><circle cx="32" cy="17.500" r="1.400"/><circle cx="32" cy="25" r="1.400"/><circle cx="46.500" cy="28.500" r="1.400"/><circle cx="40" cy="31" r="1.400"/><circle cx="42" cy="46" r="1.400"/><circle cx="37" cy="39.500" r="1.400"/><circle cx="22" cy="46" r="1.400"/><circle cx="27" cy="39.500" r="1.400"/><circle cx="17.500" cy="28.500" r="1.400"/><circle cx="24" cy="31" r="1.400"/></g><ellipse cx="27" cy="22" rx="3.500" ry="1.800" fill="#fff" opacity=".55" transform="rotate(-50 27 22)"/></symbol>
+<symbol id="c3-i-concha" viewBox="0 0 64 64"><path d="M25 54h14l-2.500 5h-9Z" fill="#e58b72"/><path d="M32 55 14 40C8 33 9 22 15 16s12-7 17-7 11 1 17 7 7 17 1 24Z" fill="url(#c3-concha)"/><path d="M32 55 15.500 22M32 55 21 14M32 55l-5-44.500M32 55V9.500M32 55l5-44.500M32 55l11-41M32 55l16.500-33" stroke="#c9604a" stroke-width="1.400" opacity=".4"/><ellipse cx="25" cy="19" rx="5" ry="2.400" fill="#fff" opacity=".6" transform="rotate(-25 25 19)"/></symbol>
+</defs></svg>
+<div class="tira atras"><div class="pista">
+<div class="grupo"><span>CASA CHANI</span><i>✦</i><span>BARRA DE POTOSÍ</span><i>✦</i><span>GUERRERO</span><i>✦</i><span>MÉXICO</span><i>✦</i><span>CASA CHANI</span><i>✦</i><span>BARRA DE POTOSÍ</span><i>✦</i><span>GUERRERO</span><i>✦</i><span>MÉXICO</span><i>✦</i><span>CASA CHANI</span><i>✦</i><span>BARRA DE POTOSÍ</span><i>✦</i><span>GUERRERO</span><i>✦</i><span>MÉXICO</span><i>✦</i></div>
+<div class="grupo"><span>CASA CHANI</span><i>✦</i><span>BARRA DE POTOSÍ</span><i>✦</i><span>GUERRERO</span><i>✦</i><span>MÉXICO</span><i>✦</i><span>CASA CHANI</span><i>✦</i><span>BARRA DE POTOSÍ</span><i>✦</i><span>GUERRERO</span><i>✦</i><span>MÉXICO</span><i>✦</i><span>CASA CHANI</span><i>✦</i><span>BARRA DE POTOSÍ</span><i>✦</i><span>GUERRERO</span><i>✦</i><span>MÉXICO</span><i>✦</i></div>
+</div></div>
+<div class="tira frente"><div class="pista">
+<div class="grupo"><svg class="ilu"><use href="#c3-i-sol"/></svg><span data-t>Casa completa para tu grupo</span><svg class="ilu"><use href="#c3-i-palmera"/></svg><span data-t>La playa a unos pasos</span><svg class="ilu"><use href="#c3-i-ola"/></svg><span data-t>Atardeceres en la terraza</span><svg class="ilu"><use href="#c3-i-coco"/></svg><span data-t>Asador y mesa larga</span><svg class="ilu"><use href="#c3-i-estrella"/></svg><span data-t>Pet friendly</span><svg class="ilu"><use href="#c3-i-concha"/></svg><span class="dorado">Barra de Potosí</span></div>
+<div class="grupo"><svg class="ilu"><use href="#c3-i-sol"/></svg><span data-t>Casa completa para tu grupo</span><svg class="ilu"><use href="#c3-i-palmera"/></svg><span data-t>La playa a unos pasos</span><svg class="ilu"><use href="#c3-i-ola"/></svg><span data-t>Atardeceres en la terraza</span><svg class="ilu"><use href="#c3-i-coco"/></svg><span data-t>Asador y mesa larga</span><svg class="ilu"><use href="#c3-i-estrella"/></svg><span data-t>Pet friendly</span><svg class="ilu"><use href="#c3-i-concha"/></svg><span class="dorado">Barra de Potosí</span></div>
+</div></div>
+</div>
 
 <section class="banda" id="galeria" style="background:var(--arena)"><div class="ancho">
 <div class="cab"><h2 data-t>Galería</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos por espacio" data-ta="aria-label"></div></div>
@@ -439,6 +489,7 @@ en:{
 'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo.':'We’re pet friendly (up to 2 pets), subject to prior agreement.',
 'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'By prior arrangement, we can have your groceries ready at the house when you arrive.',
 'Enviar por WhatsApp':'Send via WhatsApp','Logo de Casa Chani':'Casa Chani logo','Te esperamos ♡':'See you soon ♡',
+'Casa completa para tu grupo':'The whole house for your group','La playa a unos pasos':'The beach steps away','Atardeceres en la terraza':'Sunsets on the terrace','Asador y mesa larga':'Grill and a long table','Pet friendly':'Pet friendly',
 'Fotos de Casa Chani':'Casa Chani photos','Cerrar':'Close','Foto anterior':'Previous photo','Foto siguiente':'Next photo',
 'Abrir menú':'Open menu','Cerrar menú':'Close menu','Activar sonido':'Turn sound on','Silenciar sonido':'Mute sound',
 'Todo':'All','Exterior':'Outdoors','Sala':'Living room','Cocina':'Kitchen','Recámaras':'Bedrooms','Baños':'Bathrooms',
@@ -496,6 +547,7 @@ fr:{
 'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo.':'Les animaux sont les bienvenus (2 maximum), sous réserve d’un accord préalable.',
 'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'Sur accord préalable, vos courses peuvent vous attendre à la maison à votre arrivée.',
 'Enviar por WhatsApp':'Envoyer par WhatsApp','Logo de Casa Chani':'Logo de Casa Chani','Te esperamos ♡':'À bientôt ♡',
+'Casa completa para tu grupo':'Toute la maison pour votre groupe','La playa a unos pasos':'La plage à deux pas','Atardeceres en la terraza':'Couchers de soleil sur la terrasse','Asador y mesa larga':'Barbecue et grande tablée','Pet friendly':'Animaux bienvenus',
 'Fotos de Casa Chani':'Photos de Casa Chani','Cerrar':'Fermer','Foto anterior':'Photo précédente','Foto siguiente':'Photo suivante',
 'Abrir menú':'Ouvrir le menu','Cerrar menú':'Fermer le menu','Activar sonido':'Activer le son','Silenciar sonido':'Couper le son',
 'Todo':'Tout','Exterior':'Extérieur','Sala':'Salon','Cocina':'Cuisine','Recámaras':'Chambres','Baños':'Salles de bains',
@@ -553,6 +605,7 @@ zh:{
 'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo.':'欢迎携带宠物（最多 2 只），但需事先商定。',
 'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'经事先约定，我们可在您抵达前将食品备好放在屋内。',
 'Enviar por WhatsApp':'通过 WhatsApp 发送','Logo de Casa Chani':'Casa Chani 标志','Te esperamos ♡':'期待您的光临 ♡',
+'Casa completa para tu grupo':'整栋房子，专属您的团体','La playa a unos pasos':'海滩近在咫尺','Atardeceres en la terraza':'在露台欣赏日落','Asador y mesa larga':'烧烤炉与长餐桌','Pet friendly':'欢迎携带宠物',
 'Fotos de Casa Chani':'Casa Chani 照片','Cerrar':'关闭','Foto anterior':'上一张','Foto siguiente':'下一张',
 'Abrir menú':'打开菜单','Cerrar menú':'关闭菜单','Activar sonido':'开启声音','Silenciar sonido':'关闭声音',
 'Todo':'全部','Exterior':'户外','Sala':'客厅','Cocina':'厨房','Recámaras':'卧室','Baños':'浴室',
