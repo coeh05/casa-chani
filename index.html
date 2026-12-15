@@ -83,6 +83,13 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .portada h1{font-size:clamp(3.3rem,7.4vw,6.4rem);line-height:.95}
 .portada p{font-size:1.25rem;line-height:1.5;color:#e4ebf1;max-width:34ch}
 .portada .lugar{display:flex;gap:9px;align-items:center;color:var(--luz);font-weight:600;font-size:1.05rem}
+.portada .txt{position:relative;overflow:hidden}
+.portada .txt>*:not(.olas-fondo){position:relative}
+.olas-fondo{position:absolute;inset:0;width:100%;height:100%;stroke:#ecc484;stroke-width:1.3;opacity:.12;pointer-events:none}
+.portada .adorno{display:flex;align-items:center;gap:12px;color:var(--luz);margin:-2px 0 2px}
+.portada .adorno span{display:block;width:54px;height:1.5px;background:linear-gradient(90deg,#ecc48400,#ecc484)}
+.portada .adorno span:last-child{background:linear-gradient(90deg,#ecc484,#ecc48400)}
+.portada .adorno svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .portada .foto{position:relative}
 .portada .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 42%}
 .ola{position:absolute;left:0;bottom:-2px;width:100%;height:clamp(44px,7vw,96px);display:block;pointer-events:none}
@@ -229,6 +236,7 @@ form .btn{width:100%}
 <symbol id="suena" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/></symbol>
 <symbol id="calla" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM16 9.500l5 5M21 9.500l-5 5"/></symbol>
 <symbol id="tres" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="bici" viewBox="0 0 24 24"><circle cx="5.500" cy="16" r="3.800"/><circle cx="18.500" cy="16" r="3.800"/><path d="M5.500 16 9 9h7M12 16 9 9M12 16l4-7 2.500 7M15 6.500h2.500M8 6.500h3"/></symbol>
 <symbol id="ancla" viewBox="0 0 24 24"><circle cx="12" cy="4.600" r="2.100"/><path d="M12 6.700V21M8 10.200h8M4.200 13.600c.4 4.300 3.700 7.400 7.800 7.400s7.400-3.100 7.800-7.400M2.600 15.400l1.600-1.800 1.900 1.500M21.400 15.400l-1.600-1.800-1.900 1.500"/></symbol>
 <symbol id="mundo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3 3.200 3 15.800 0 19M12 2.500c-3 3.200-3 15.800 0 19"/></symbol>
 </defs></svg>
@@ -249,7 +257,9 @@ form .btn{width:100%}
 <main id="contenido">
 <section class="portada noche" id="inicio">
 <div class="txt">
+<svg class="olas-fondo" viewBox="0 0 600 800" preserveAspectRatio="none" aria-hidden="true" fill="none"><path d="M-20 150C120 110 230 118 340 146s190 24 280-6"/><path d="M-20 196C120 156 230 164 340 192s190 24 280-6"/><path d="M-20 242C120 202 230 210 340 238s190 24 280-6"/><path d="M-20 560C120 520 230 528 340 556s190 24 280-6"/><path d="M-20 606C120 566 230 574 340 602s190 24 280-6"/><path d="M-20 652C120 612 230 620 340 648s190 24 280-6"/></svg>
 <h1>Casa Chani</h1>
+<div class="adorno" aria-hidden="true"><span></span><svg><use href="#ancla"/></svg><span></span></div>
 <p data-t>Donde el tiempo va más despacio.<br>Mar · Calma · Buenos momentos</p>
 <div class="lugar"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Barra de Potosí, Guerrero</div>
 <div class="botones"><a class="btn luz" href="#reservar" data-t>Quiero reservar</a><a class="btn borde" href="#galeria" data-t>Ver fotos</a></div>
@@ -288,7 +298,8 @@ form .btn{width:100%}
 <li><svg class="i" aria-hidden="true"><use href="#aire"/></svg><span data-t>Aire acondicionado y ventiladores de techo</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#tele"/></svg><span data-t>Televisión</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#lava"/></svg><span data-t>Lavadora</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><span data-t>Estacionamiento gratuito</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><span data-t>Estacionamiento</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#bici"/></svg><span data-t>Dos bicicletas grandes para uso de los huéspedes</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#ducha"/></svg><span data-t>Regadera exterior</span></li>
 </ul>
 <h3 data-t>Cocinas</h3>
@@ -305,7 +316,7 @@ form .btn{width:100%}
 <ul>
 <li><svg class="i" aria-hidden="true"><use href="#gente"/></svg><span data-t>Capacidad para 6 huéspedes; grupos más grandes, previa consulta</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#pata"/></svg><span data-t>Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#nofumar"/></svg><span data-t>No fumar ni vapear</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#nofumar"/></svg><span data-t>No fumar ni vapear dentro de la casa</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#nofiesta"/></svg><span data-t>No fiestas ni eventos</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#aire"/></svg><span data-t>El aire acondicionado no se usa todo el día (genera costo extra)</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#camara"/></svg><span data-t>Hay una cámara exterior hacia el patio principal</span></li>
@@ -401,7 +412,7 @@ en:{
 'Filtrar fotos por espacio':'Filter photos by space',
 'Lo que encuentras':'What you’ll find','Comodidades':'Comforts',
 'Wifi y área para trabajar':'Wi-Fi and a workspace','Aire acondicionado y ventiladores de techo':'Air conditioning and ceiling fans',
-'Televisión':'TV','Lavadora':'Washing machine','Estacionamiento gratuito':'Free parking','Regadera exterior':'Outdoor shower',
+'Televisión':'TV','Lavadora':'Washing machine','Estacionamiento':'Parking','Dos bicicletas grandes para uso de los huéspedes':'Two full-size bicycles for guest use','Regadera exterior':'Outdoor shower',
 'Cocinas':'Kitchens',
 'Cocina interior equipada con ollas, sartenes, platos y cubiertos':'Indoor kitchen equipped with pots, pans, dishes and cutlery',
 'Cocina exterior privada con chimenea, asador, barra y comedor al aire libre':'Private outdoor kitchen with fireplace, grill, bar and open-air dining area',
@@ -410,7 +421,7 @@ en:{
 'Reglas de la casa':'House rules',
 'Capacidad para 6 huéspedes; grupos más grandes, previa consulta':'Capacity for 6 guests; larger groups on request',
 'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo':'Pet friendly (up to 2 pets), subject to prior agreement',
-'No fumar ni vapear':'No smoking or vaping','No fiestas ni eventos':'No parties or events',
+'No fumar ni vapear dentro de la casa':'No smoking or vaping inside the house','No fiestas ni eventos':'No parties or events',
 'El aire acondicionado no se usa todo el día (genera costo extra)':'Air conditioning is not to be used all day (extra charge applies)',
 'Hay una cámara exterior hacia el patio principal':'There is an outdoor camera facing the main patio',
 'Entrada de la casa con palmeras y cielo naranja al atardecer':'Entrance to the house with palm trees and an orange sunset sky',
@@ -457,7 +468,7 @@ fr:{
 'Filtrar fotos por espacio':'Filtrer les photos par espace',
 'Lo que encuentras':'Ce que vous trouverez','Comodidades':'Confort',
 'Wifi y área para trabajar':'Wi-Fi et espace de travail','Aire acondicionado y ventiladores de techo':'Climatisation et ventilateurs de plafond',
-'Televisión':'Télévision','Lavadora':'Lave-linge','Estacionamiento gratuito':'Parking gratuit','Regadera exterior':'Douche extérieure',
+'Televisión':'Télévision','Lavadora':'Lave-linge','Estacionamiento':'Parking','Dos bicicletas grandes para uso de los huéspedes':'Deux grands vélos à la disposition des voyageurs','Regadera exterior':'Douche extérieure',
 'Cocinas':'Cuisines',
 'Cocina interior equipada con ollas, sartenes, platos y cubiertos':'Cuisine intérieure équipée de casseroles, poêles, vaisselle et couverts',
 'Cocina exterior privada con chimenea, asador, barra y comedor al aire libre':'Cuisine extérieure privée avec cheminée, barbecue, bar et coin repas en plein air',
@@ -466,7 +477,7 @@ fr:{
 'Reglas de la casa':'Règlement intérieur',
 'Capacidad para 6 huéspedes; grupos más grandes, previa consulta':'Capacité de 6 personnes ; groupes plus grands sur demande',
 'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo':'Animaux bienvenus (2 maximum), sous réserve d’un accord préalable',
-'No fumar ni vapear':'Interdiction de fumer et de vapoter','No fiestas ni eventos':'Pas de fêtes ni d’événements',
+'No fumar ni vapear dentro de la casa':'Interdiction de fumer et de vapoter à l’intérieur de la maison','No fiestas ni eventos':'Pas de fêtes ni d’événements',
 'El aire acondicionado no se usa todo el día (genera costo extra)':'La climatisation ne doit pas fonctionner toute la journée (frais supplémentaires)',
 'Hay una cámara exterior hacia el patio principal':'Une caméra extérieure est orientée vers la cour principale',
 'Entrada de la casa con palmeras y cielo naranja al atardecer':'Entrée de la maison avec palmiers et ciel orangé au coucher du soleil',
@@ -514,7 +525,7 @@ zh:{
 'Filtrar fotos por espacio':'按空间筛选照片',
 'Lo que encuentras':'房屋设施','Comodidades':'舒适设施',
 'Wifi y área para trabajar':'Wi-Fi 与办公区','Aire acondicionado y ventiladores de techo':'空调与吊扇',
-'Televisión':'电视','Lavadora':'洗衣机','Estacionamiento gratuito':'免费停车','Regadera exterior':'户外淋浴',
+'Televisión':'电视','Lavadora':'洗衣机','Estacionamiento':'停车位','Dos bicicletas grandes para uso de los huéspedes':'两辆成人自行车，供客人使用','Regadera exterior':'户外淋浴',
 'Cocinas':'厨房',
 'Cocina interior equipada con ollas, sartenes, platos y cubiertos':'室内厨房，配有锅具、平底锅、餐盘和餐具',
 'Cocina exterior privada con chimenea, asador, barra y comedor al aire libre':'私人户外厨房，设有壁炉、烧烤炉、吧台和露天用餐区',
@@ -523,7 +534,7 @@ zh:{
 'Reglas de la casa':'入住须知',
 'Capacidad para 6 huéspedes; grupos más grandes, previa consulta':'可住 6 位客人；更大团队可咨询',
 'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo':'欢迎携带宠物（最多 2 只），但需事先商定',
-'No fumar ni vapear':'禁止吸烟和电子烟','No fiestas ni eventos':'禁止聚会和活动',
+'No fumar ni vapear dentro de la casa':'室内禁止吸烟和电子烟','No fiestas ni eventos':'禁止聚会和活动',
 'El aire acondicionado no se usa todo el día (genera costo extra)':'空调不可全天使用（会产生额外费用）',
 'Hay una cámara exterior hacia el patio principal':'室外有一个摄像头朝向主庭院',
 'Entrada de la casa con palmeras y cielo naranja al atardecer':'房屋入口，棕榈树与橙色的黄昏天空',
