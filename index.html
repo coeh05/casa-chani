@@ -55,6 +55,28 @@ svg.i{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .menu.ver{display:flex}.menu a{min-height:52px;padding:0;border-radius:0;font-size:1.1rem}.menu a+a{border-top:1px solid var(--linea)}.menu a:hover{background:none}}
 @media(max-width:420px){.marca b{font-size:1.15rem;letter-spacing:.06em}.marca{gap:8px}.marca img{width:33px;height:44px}.barra .btn{padding:8px 16px}}
 
+/* Idioma: botón con lista en computadora; fila de idiomas dentro del menú en celular y en el pie */
+.idioma{position:relative}
+.lang{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 11px;border:1.5px solid var(--linea);border-radius:30px;background:none;color:var(--navy);font:700 .95rem/1 'Nunito Sans',system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background-color .2s,border-color .2s}
+.lang:hover,.lang[aria-expanded=true]{background:var(--arena);border-color:var(--oro)}
+.lang svg.i{width:20px;height:20px;color:var(--oro)}
+.idiomas{position:absolute;right:0;top:calc(100% + 10px);min-width:196px;padding:6px;background:#fff;border:1px solid var(--linea);border-radius:18px;box-shadow:0 18px 40px -16px #0f2a4459;z-index:25}
+.idiomas button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--navy);font:600 1rem/1.2 'Nunito Sans',system-ui,sans-serif;text-align:left;cursor:pointer}
+.idiomas button small{min-width:26px;font-weight:800;font-size:.78rem;letter-spacing:.06em;color:var(--oro)}
+.idiomas button:hover{background:var(--crema)}
+.idiomas button[aria-current=true]{background:var(--arena)}
+.idiomas button[aria-current=true]::after{content:"";margin-left:auto;width:7px;height:12px;border:solid var(--oro);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.idiomas-fila{display:flex;flex-wrap:wrap;gap:8px}
+.idiomas-fila button{min-height:44px;padding:0 16px;border:1.5px solid var(--oro);border-radius:30px;background:none;color:var(--navy);font:600 .98rem/1 'Nunito Sans',system-ui,sans-serif;cursor:pointer}
+.idiomas-fila button[aria-current=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.menu-idiomas{display:none}
+@media(max-width:900px){.idioma{display:none}.menu .menu-idiomas{display:flex;padding:14px 0 4px;border-top:1px solid var(--linea)}}
+.pie-idiomas{justify-content:center;margin:18px 0 6px}
+/* Chino: letras del sistema que sí tienen esos caracteres */
+:lang(zh){--serif:'Cormorant Garamond',Georgia,'Songti SC','Noto Serif SC','SimSun',serif}
+:lang(zh) body{font-family:'Nunito Sans','Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif}
+:lang(zh) .pie .te{font-family:'Sacramento','Kaiti SC','STKaiti','KaiTi',cursive;font-size:2.1rem}
+
 /* Portada */
 .portada{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:min(780px,calc(100svh - 69px))}
 .portada .txt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;padding:56px 5vw 130px max(var(--lado),calc((100vw - 1200px)/2))}
@@ -203,13 +225,19 @@ form .btn{width:100%}
 <symbol id="suena" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/></symbol>
 <symbol id="calla" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM16 9.500l5 5M21 9.500l-5 5"/></symbol>
 <symbol id="tres" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="mundo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M12 2.500c3 3.200 3 15.800 0 19M12 2.500c-3 3.200-3 15.800 0 19"/></symbol>
 </defs></svg>
 
-<a class="salta" href="#contenido">Saltar al contenido</a>
+<a class="salta" href="#contenido" data-t>Saltar al contenido</a>
 <div class="barra"><div class="ancho">
-<a class="marca" href="#inicio" aria-label="Casa Chani, inicio"><img src="img/logo.png" alt="" width="297" height="395"><b>CASA CHANI</b></a>
-<nav class="menu" id="menu" aria-label="Secciones"><a href="#casa">La casa</a><a href="#galeria">Galería</a><a href="#servicios">Servicios</a><a href="#ubicacion">Ubicación</a></nav>
-<a class="btn oro" href="#reservar">Reservar</a>
+<a class="marca" href="#inicio" aria-label="Casa Chani, inicio" data-ta="aria-label"><img src="img/logo.png" alt="" width="297" height="395"><b>CASA CHANI</b></a>
+<nav class="menu" id="menu" aria-label="Secciones" data-ta="aria-label"><a href="#casa" data-t>La casa</a><a href="#galeria" data-t>Galería</a><a href="#servicios" data-t>Servicios</a><a href="#ubicacion" data-t>Ubicación</a>
+<div class="menu-idiomas idiomas-fila" role="group" aria-label="Idioma" data-ta="aria-label"></div></nav>
+<div class="idioma">
+<button class="lang" id="lang" type="button" aria-expanded="false" aria-controls="idiomas" aria-label="Idioma: Español"><svg class="i" aria-hidden="true"><use href="#mundo"/></svg><b id="lang-cod">ES</b></button>
+<div class="idiomas" id="idiomas" hidden></div>
+</div>
+<a class="btn oro" href="#reservar" data-t>Reservar</a>
 <button class="abre" id="abre" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="i" aria-hidden="true"><use href="#tres"/></svg></button>
 </div></div>
 
@@ -217,137 +245,340 @@ form .btn{width:100%}
 <section class="portada noche" id="inicio">
 <div class="txt">
 <h1>Casa Chani</h1>
-<p>Tu refugio cerca del mar<br>Descansa · Disfruta · Conecta</p>
+<p data-t>Tu refugio cerca del mar<br>Descansa · Disfruta · Conecta</p>
 <div class="lugar"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Barra de Potosí, Guerrero</div>
-<div class="botones"><a class="btn luz" href="#reservar">Quiero reservar</a><a class="btn borde" href="#galeria">Ver fotos</a></div>
+<div class="botones"><a class="btn luz" href="#reservar" data-t>Quiero reservar</a><a class="btn borde" href="#galeria" data-t>Ver fotos</a></div>
 </div>
-<div class="foto"><img src="img/exterior-2.jpg" alt="Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava" width="720" height="960" fetchpriority="high"></div>
+<div class="foto"><img src="img/exterior-2.jpg" alt="Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava" data-ta="alt" width="720" height="960" fetchpriority="high"></div>
 <svg class="ola" viewBox="0 0 1440 96" preserveAspectRatio="none" aria-hidden="true"><path fill="#b98330" d="M0 52C240 4 420 8 700 46s480 38 740-8v58H0Z"/><path fill="#faf2ed" d="M0 64C240 14 430 20 710 56s480 34 730-8v48H0Z"/></svg>
 </section>
 
 <section class="banda" id="casa"><div class="ancho casa">
 <div>
-<h2>Tu casa en la costa</h2>
-<p class="lead">Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.</p>
+<h2 data-t>Tu casa en la costa</h2>
+<p class="lead" data-t>Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.</p>
 <dl class="cifras">
-<div><dt>8</dt><dd><b>huéspedes</b><span>casa completa; grupos más grandes, previa consulta</span></dd></div>
-<div><dt>3</dt><dd><b>recámaras</b><span>cama matrimonial en cada una, más sofás</span></dd></div>
-<div><dt>2</dt><dd><b>baños completos</b><span>con agua caliente</span></dd></div>
-<div><dt>2</dt><dd><b>cocinas equipadas</b><span>una interior y una exterior privada con asador</span></dd></div>
-<div><dt>3</dt><dd><b>playas con enramadas</b><span>a pocos minutos en carro</span></dd></div>
+<div><dt>8</dt><dd><b data-t>huéspedes</b><span data-t>casa completa; grupos más grandes, previa consulta</span></dd></div>
+<div><dt>3</dt><dd><b data-t>recámaras</b><span data-t>cama matrimonial en cada una, más sofás</span></dd></div>
+<div><dt>2</dt><dd><b data-t>baños completos</b><span data-t>con agua caliente</span></dd></div>
+<div><dt>2</dt><dd><b data-t>cocinas equipadas</b><span data-t>una interior y una exterior privada con asador</span></dd></div>
+<div><dt>3</dt><dd><b data-t>playas con enramadas</b><span data-t>a pocos minutos en carro</span></dd></div>
 </dl>
 </div>
-<div class="duo"><img class="a" src="img/sala-1.jpg" alt="Sala y comedor con techo de madera y mesa de tronco" width="720" height="960" loading="lazy"><img class="b" src="img/terraza.jpg" alt="Terraza de noche con luces colgantes y mesa larga" width="720" height="515" loading="lazy"></div>
+<div class="duo"><img class="a" src="img/sala-1.jpg" alt="Sala y comedor con techo de madera y mesa de tronco" data-ta="alt" width="720" height="960" loading="lazy"><img class="b" src="img/terraza.jpg" alt="Terraza de noche con luces colgantes y mesa larga" data-ta="alt" width="720" height="515" loading="lazy"></div>
 </div></section>
 
 <section class="banda" id="galeria" style="background:var(--arena)"><div class="ancho">
-<div class="cab"><h2>Galería</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos por espacio"></div></div>
+<div class="cab"><h2 data-t>Galería</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar fotos por espacio" data-ta="aria-label"></div></div>
 <div class="gal" id="gal"></div>
 </div></section>
 
 <section class="banda" id="servicios"><div class="ancho">
-<h2>Lo que encuentras</h2>
+<h2 data-t>Lo que encuentras</h2>
 <div class="serv">
 <div>
-<h3>Comodidades</h3>
+<h3 data-t>Comodidades</h3>
 <ul class="lista">
-<li><svg class="i" aria-hidden="true"><use href="#wifi"/></svg>Wifi y área para trabajar</li>
-<li><svg class="i" aria-hidden="true"><use href="#aire"/></svg>Aire acondicionado y ventiladores de techo</li>
-<li><svg class="i" aria-hidden="true"><use href="#tele"/></svg>Televisión</li>
-<li><svg class="i" aria-hidden="true"><use href="#lava"/></svg>Lavadora</li>
-<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg>Estacionamiento gratuito</li>
-<li><svg class="i" aria-hidden="true"><use href="#ducha"/></svg>Regadera exterior</li>
+<li><svg class="i" aria-hidden="true"><use href="#wifi"/></svg><span data-t>Wifi y área para trabajar</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#aire"/></svg><span data-t>Aire acondicionado y ventiladores de techo</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#tele"/></svg><span data-t>Televisión</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#lava"/></svg><span data-t>Lavadora</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><span data-t>Estacionamiento gratuito</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#ducha"/></svg><span data-t>Regadera exterior</span></li>
 </ul>
-<h3>Cocinas</h3>
+<h3 data-t>Cocinas</h3>
 <ul class="lista">
-<li><svg class="i" aria-hidden="true"><use href="#olla"/></svg>Cocina interior equipada con ollas, sartenes, platos y cubiertos</li>
-<li><svg class="i" aria-hidden="true"><use href="#fuego"/></svg>Cocina exterior privada con chimenea, asador, barra y comedor al aire libre</li>
-<li><svg class="i" aria-hidden="true"><use href="#refri"/></svg>Refrigerador y congelador</li>
-<li><svg class="i" aria-hidden="true"><use href="#cafe"/></svg>Cafetera de filtro</li>
-<li><svg class="i" aria-hidden="true"><use href="#bolsa"/></svg>Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada</li>
+<li><svg class="i" aria-hidden="true"><use href="#olla"/></svg><span data-t>Cocina interior equipada con ollas, sartenes, platos y cubiertos</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#fuego"/></svg><span data-t>Cocina exterior privada con chimenea, asador, barra y comedor al aire libre</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#refri"/></svg><span data-t>Refrigerador y congelador</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#cafe"/></svg><span data-t>Cafetera de filtro</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#bolsa"/></svg><span data-t>Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada</span></li>
 </ul>
 </div>
 <div class="reglas">
-<h3>Reglas de la casa</h3>
+<h3 data-t>Reglas de la casa</h3>
 <ul>
-<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg>Capacidad para 8 huéspedes; grupos más grandes, previa consulta</li>
-<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg>Somos pet friendly, pero se tiene que llegar a un acuerdo</li>
-<li><svg class="i" aria-hidden="true"><use href="#nofumar"/></svg>No fumar ni vapear</li>
-<li><svg class="i" aria-hidden="true"><use href="#nofiesta"/></svg>No fiestas ni eventos</li>
-<li><svg class="i" aria-hidden="true"><use href="#aire"/></svg>El aire acondicionado no se usa todo el día (genera costo extra)</li>
-<li><svg class="i" aria-hidden="true"><use href="#camara"/></svg>Hay una cámara exterior hacia el patio principal</li>
+<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg><span data-t>Capacidad para 8 huéspedes; grupos más grandes, previa consulta</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg><span data-t>Somos pet friendly, pero se tiene que llegar a un acuerdo</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#nofumar"/></svg><span data-t>No fumar ni vapear</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#nofiesta"/></svg><span data-t>No fiestas ni eventos</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#aire"/></svg><span data-t>El aire acondicionado no se usa todo el día (genera costo extra)</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#camara"/></svg><span data-t>Hay una cámara exterior hacia el patio principal</span></li>
 </ul>
 </div>
 </div>
 </div></section>
 
 <section class="ubi" id="ubicacion">
-<div class="foto"><img src="img/exterior-1.jpg" alt="Entrada de la casa con palmeras y cielo naranja al atardecer" width="720" height="960" loading="lazy"></div>
+<div class="foto"><img src="img/exterior-1.jpg" alt="Entrada de la casa con palmeras y cielo naranja al atardecer" data-ta="alt" width="720" height="960" loading="lazy"></div>
 <div class="txt">
-<h2>Ubicación</h2>
-<p class="lead">Barra de Potosí, Guerrero, en la costa cercana a Zihuatanejo. La playa está a unos pasos de la casa por un acceso público, y las enramadas de las playas cercanas quedan a pocos minutos en carro:</p>
+<h2 data-t>Ubicación</h2>
+<p class="lead" data-t>Barra de Potosí, Guerrero, en la costa cercana a Zihuatanejo. La playa está a unos pasos de la casa por un acceso público, y las enramadas de las playas cercanas quedan a pocos minutos en carro:</p>
 <ul class="playas">
-<li><svg class="i" aria-hidden="true"><use href="#ola"/></svg><b>Playa a unos pasos</b><span>caminando, por acceso público</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b>Enramadas de Playa Barra de Potosí</b><span>2 minutos en carro</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b>Enramadas de Playa Blanca</b><span>5 minutos en carro</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b>Enramadas de Playa Larga</b><span>10 minutos en carro</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#ola"/></svg><b data-t>Playa a unos pasos</b><span data-t>caminando, por acceso público</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b data-t>Enramadas de Playa Barra de Potosí</b><span data-t>2 minutos en carro</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b data-t>Enramadas de Playa Blanca</b><span data-t>5 minutos en carro</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#auto"/></svg><b data-t>Enramadas de Playa Larga</b><span data-t>10 minutos en carro</span></li>
 </ul>
-<div class="botones"><a class="btn oro" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.5512268,-101.4375399" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#pin"/></svg>Cómo llegar</a><a class="btn borde" href="https://maps.app.goo.gl/Zr1w5MAZ198fef4i9" target="_blank" rel="noopener">Abrir en Google Maps</a></div>
+<div class="botones"><a class="btn oro" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.5512268,-101.4375399" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#pin"/></svg><span data-t>Cómo llegar</span></a><a class="btn borde" href="https://maps.app.goo.gl/Zr1w5MAZ198fef4i9" target="_blank" rel="noopener" data-t>Abrir en Google Maps</a></div>
 </div>
 <div class="vistas" id="vistas"></div>
 </section>
 
 <section class="banda noche" id="reservar"><div class="ancho res">
 <div>
-<h2>Aparta tus fechas</h2>
-<p class="lead">Mándanos tus fechas de llegada y salida, y cuántas personas vienen. Con gusto te cotizamos.</p>
-<p class="tambien">También nos puedes contactar por:</p>
+<h2 data-t>Aparta tus fechas</h2>
+<p class="lead" data-t>Mándanos tus fechas de llegada y salida, y cuántas personas vienen. Con gusto te cotizamos.</p>
+<p class="tambien" data-t>También nos puedes contactar por:</p>
 <ul class="vias">
-<li><svg class="i" aria-hidden="true"><use href="#chat"/></svg><a href="https://wa.me/522205860641?text=Hola%2C%20quiero%20informes%20de%20Casa%20Chani" target="_blank" rel="noopener">WhatsApp</a></li>
-<li><svg class="i" aria-hidden="true"><use href="#ig"/></svg><span>Instagram: <b>Casa Chani</b></span></li>
-<li><svg class="i" aria-hidden="true"><use href="#fb"/></svg><a href="https://www.facebook.com/share/1CjTcm8ZWF/" target="_blank" rel="noopener"><span>Facebook: <b>Casa Chani</b></span></a></li>
-<li><svg class="i" aria-hidden="true"><use href="#tel"/></svg><a href="tel:+522205860641">Llamar: 220 586 0641</a></li>
+<li><svg class="i" aria-hidden="true"><use href="#chat"/></svg><a id="wa" href="https://wa.me/522205860641?text=Hola%2C%20quiero%20informes%20de%20Casa%20Chani" target="_blank" rel="noopener">WhatsApp</a></li>
+<li><svg class="i" aria-hidden="true"><use href="#ig"/></svg><span data-t>Instagram: <b>Casa Chani</b></span></li>
+<li><svg class="i" aria-hidden="true"><use href="#fb"/></svg><a href="https://www.facebook.com/share/1CjTcm8ZWF/" target="_blank" rel="noopener"><span data-t>Facebook: <b>Casa Chani</b></span></a></li>
+<li><svg class="i" aria-hidden="true"><use href="#tel"/></svg><a href="tel:+522205860641" data-t>Llamar: 220 586 0641</a></li>
 </ul>
 </div>
-<form id="forma" novalidate aria-label="Aparta tus fechas">
-<label class="c">Llegada<input type="date" id="llega" required aria-describedby="nota"></label>
-<label class="c">Salida<input type="date" id="sale" required aria-describedby="nota"></label>
-<label class="c">Huéspedes<select id="gente-n" required aria-describedby="nota"></select></label>
-<label class="c">Mascotas<input type="number" id="mascotas" min="0" step="1" value="0" inputmode="numeric" aria-describedby="nota"></label>
+<form id="forma" novalidate aria-label="Aparta tus fechas" data-ta="aria-label">
+<label class="c"><span data-t>Llegada</span><input type="date" id="llega" required aria-describedby="nota"></label>
+<label class="c"><span data-t>Salida</span><input type="date" id="sale" required aria-describedby="nota"></label>
+<label class="c"><span data-t>Huéspedes</span><select id="gente-n" required aria-describedby="nota"></select></label>
+<label class="c"><span data-t>Mascotas</span><input type="number" id="mascotas" min="0" step="1" value="0" inputmode="numeric" aria-describedby="nota"></label>
 <ul class="avisos todo">
-<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg>El precio se puede ajustar según la cantidad de huéspedes.</li>
-<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg>Somos pet friendly, pero se tiene que llegar a un acuerdo.</li>
-<li><svg class="i" aria-hidden="true"><use href="#bolsa"/></svg>Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.</li>
+<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg><span data-t>El precio se puede ajustar según la cantidad de huéspedes.</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg><span data-t>Somos pet friendly, pero se tiene que llegar a un acuerdo.</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#bolsa"/></svg><span data-t>Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.</span></li>
 </ul>
 <p class="nota todo" id="nota" aria-live="polite">Elige tus fechas y cuántos serán.</p>
-<a class="btn oro todo" id="enviar" href="https://wa.me/522205860641?text=Hola%2C%20quiero%20informes%20de%20Casa%20Chani" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg>Enviar por WhatsApp</a>
+<a class="btn oro todo" id="enviar" href="https://wa.me/522205860641?text=Hola%2C%20quiero%20informes%20de%20Casa%20Chani" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#chat"/></svg><span data-t>Enviar por WhatsApp</span></a>
 </form>
 </div></section>
 </main>
 
 <footer class="pie">
-<img src="img/logo.png" alt="Logo de Casa Chani" width="297" height="395" loading="lazy">
-<p class="te">Te esperamos ♡</p>
+<img src="img/logo.png" alt="Logo de Casa Chani" data-ta="alt" width="297" height="395" loading="lazy">
+<p class="te" data-t>Te esperamos ♡</p>
+<div class="idiomas-fila pie-idiomas" role="group" aria-label="Idioma" data-ta="aria-label"></div>
 <p>Casa Chani · Barra de Potosí, Guerrero</p>
 </footer>
 
 <button class="sonido" id="sonido" type="button" aria-label="Activar sonido" title="Activar sonido"><svg class="i" aria-hidden="true"><use href="#calla"/></svg></button>
 
-<dialog class="visor" id="visor" aria-label="Fotos de Casa Chani">
-<header><span id="cuenta"></span><button class="red" id="cierra" type="button" aria-label="Cerrar"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></header>
+<dialog class="visor" id="visor" aria-label="Fotos de Casa Chani" data-ta="aria-label">
+<header><span id="cuenta"></span><button class="red" id="cierra" type="button" aria-label="Cerrar" data-ta="aria-label"><svg class="i" aria-hidden="true"><use href="#x"/></svg></button></header>
 <div class="marco" id="marco"><img id="grande" alt=""></div>
 <footer id="titulo" aria-live="polite"></footer>
-<button class="red ant" id="ant" type="button" aria-label="Foto anterior"><svg class="i" aria-hidden="true"><use href="#izq"/></svg></button>
-<button class="red sig" id="sig" type="button" aria-label="Foto siguiente"><svg class="i" aria-hidden="true"><use href="#der"/></svg></button>
+<button class="red ant" id="ant" type="button" aria-label="Foto anterior" data-ta="aria-label"><svg class="i" aria-hidden="true"><use href="#izq"/></svg></button>
+<button class="red sig" id="sig" type="button" aria-label="Foto siguiente" data-ta="aria-label"><svg class="i" aria-hidden="true"><use href="#der"/></svg></button>
 </dialog>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 
+/* Idiomas: el español es el texto original de la página; cada tabla traduce desde ese texto.
+   Los elementos con data-t cambian su contenido; los que tienen data-ta cambian ese atributo. */
+const IDIOMAS=[['es','Español','es-MX'],['en','English','en-US'],['fr','Français','fr-FR'],['zh','中文','zh-CN']];
+const T={
+en:{
+'Saltar al contenido':'Skip to content','Casa Chani, inicio':'Casa Chani, home','Secciones':'Sections','Idioma':'Language',
+'La casa':'The house','Galería':'Gallery','Servicios':'Amenities','Ubicación':'Location','Reservar':'Book',
+'Tu refugio cerca del mar<br>Descansa · Disfruta · Conecta':'Your retreat by the sea<br>Rest · Enjoy · Connect',
+'Quiero reservar':'Book your stay','Ver fotos':'See photos',
+'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'Casa Chani’s façade lit up at sunset, with palm trees and a gravel garden',
+'Tu casa en la costa':'Your home on the coast',
+'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrive, drop your bags and slow down. Casa Chani is an entire house for 8 guests; if your group is larger, just ask and we’ll work it out with you. The beach is just steps away through a public access, and by car you’re 2 minutes from the beachfront restaurants (enramadas) of Playa Barra de Potosí, 5 from those of Playa Blanca and 10 from those of Playa Larga.',
+'huéspedes':'guests','casa completa; grupos más grandes, previa consulta':'entire house; larger groups on request',
+'recámaras':'bedrooms','cama matrimonial en cada una, más sofás':'a double bed in each, plus sofas',
+'baños completos':'full bathrooms','con agua caliente':'with hot water',
+'cocinas equipadas':'equipped kitchens','una interior y una exterior privada con asador':'one indoor and one private outdoor kitchen with grill',
+'playas con enramadas':'beaches with beachfront restaurants','a pocos minutos en carro':'a few minutes away by car',
+'Sala y comedor con techo de madera y mesa de tronco':'Living and dining room with a wooden ceiling and a log table',
+'Terraza de noche con luces colgantes y mesa larga':'Terrace at night with string lights and a long table',
+'Filtrar fotos por espacio':'Filter photos by space',
+'Lo que encuentras':'What you’ll find','Comodidades':'Comforts',
+'Wifi y área para trabajar':'Wi-Fi and a workspace','Aire acondicionado y ventiladores de techo':'Air conditioning and ceiling fans',
+'Televisión':'TV','Lavadora':'Washing machine','Estacionamiento gratuito':'Free parking','Regadera exterior':'Outdoor shower',
+'Cocinas':'Kitchens',
+'Cocina interior equipada con ollas, sartenes, platos y cubiertos':'Indoor kitchen equipped with pots, pans, dishes and cutlery',
+'Cocina exterior privada con chimenea, asador, barra y comedor al aire libre':'Private outdoor kitchen with fireplace, grill, bar and open-air dining area',
+'Refrigerador y congelador':'Refrigerator and freezer','Cafetera de filtro':'Drip coffee maker',
+'Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada':'Grocery service by prior arrangement: we do your shopping and you’ll find it at the house when you arrive',
+'Reglas de la casa':'House rules',
+'Capacidad para 8 huéspedes; grupos más grandes, previa consulta':'Capacity for 8 guests; larger groups on request',
+'Somos pet friendly, pero se tiene que llegar a un acuerdo':'Pet friendly, subject to prior agreement',
+'No fumar ni vapear':'No smoking or vaping','No fiestas ni eventos':'No parties or events',
+'El aire acondicionado no se usa todo el día (genera costo extra)':'Air conditioning is not to be used all day (extra charge applies)',
+'Hay una cámara exterior hacia el patio principal':'There is an outdoor camera facing the main patio',
+'Entrada de la casa con palmeras y cielo naranja al atardecer':'Entrance to the house with palm trees and an orange sunset sky',
+'Barra de Potosí, Guerrero, en la costa cercana a Zihuatanejo. La playa está a unos pasos de la casa por un acceso público, y las enramadas de las playas cercanas quedan a pocos minutos en carro:':'Barra de Potosí, Guerrero, on the coast near Zihuatanejo. The beach is just steps from the house through a public access, and the beachfront restaurants of nearby beaches are a few minutes away by car:',
+'Playa a unos pasos':'Beach just steps away','caminando, por acceso público':'on foot, via public access',
+'Enramadas de Playa Barra de Potosí':'Playa Barra de Potosí beachfront restaurants','Enramadas de Playa Blanca':'Playa Blanca beachfront restaurants','Enramadas de Playa Larga':'Playa Larga beachfront restaurants',
+'2 minutos en carro':'2 minutes by car','5 minutos en carro':'5 minutes by car','10 minutos en carro':'10 minutes by car',
+'Cómo llegar':'Get directions','Abrir en Google Maps':'Open in Google Maps',
+'Aparta tus fechas':'Reserve your dates',
+'Mándanos tus fechas de llegada y salida, y cuántas personas vienen. Con gusto te cotizamos.':'Send us your arrival and departure dates and how many people are coming. We’ll gladly send you a quote.',
+'También nos puedes contactar por:':'You can also reach us via:',
+'Llamar: 220 586 0641':'Call: +52 220 586 0641',
+'Llegada':'Check-in','Salida':'Check-out','Huéspedes':'Guests','Mascotas':'Pets',
+'El precio se puede ajustar según la cantidad de huéspedes.':'The price can be adjusted depending on the number of guests.',
+'Somos pet friendly, pero se tiene que llegar a un acuerdo.':'We’re pet friendly, subject to prior agreement.',
+'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'By prior arrangement, we can have your groceries ready at the house when you arrive.',
+'Enviar por WhatsApp':'Send via WhatsApp','Logo de Casa Chani':'Casa Chani logo','Te esperamos ♡':'See you soon ♡',
+'Fotos de Casa Chani':'Casa Chani photos','Cerrar':'Close','Foto anterior':'Previous photo','Foto siguiente':'Next photo',
+'Abrir menú':'Open menu','Cerrar menú':'Close menu','Activar sonido':'Turn sound on','Silenciar sonido':'Mute sound',
+'Todo':'All','Exterior':'Outdoors','Sala':'Living room','Cocina':'Kitchen','Recámaras':'Bedrooms','Baños':'Bathrooms',
+'Fachada al atardecer':'Façade at sunset','Terraza de noche':'Terrace at night','Entrada':'Entrance','Sala y comedor':'Living and dining room','Recibidor':'Entry hall','Cocina interior':'Indoor kitchen',
+'Recámara 1':'Bedroom 1','Recámara 2':'Bedroom 2','Recámara 3':'Bedroom 3','Baño 1':'Bathroom 1','Baño 2':'Bathroom 2','Área de lavado':'Laundry area',
+'Elige':'Choose','Más de 8 (a consultar)':'More than 8 (on request)',
+'Elige tus fechas y cuántos serán.':'Choose your dates and number of guests.','Elige tu fecha de llegada.':'Choose your check-in date.',
+'La fecha de llegada ya pasó. Elige otra.':'That check-in date has passed. Please choose another.','Elige tu fecha de salida.':'Choose your check-out date.',
+'La salida debe ser después de la llegada.':'Check-out must be after check-in.','Elige cuántos huéspedes serán.':'Choose the number of guests.',
+'Escribe cuántas mascotas llevan, o 0 si no llevan.':'Enter how many pets you’re bringing, or 0 if none.'
+},
+fr:{
+'Saltar al contenido':'Aller au contenu','Casa Chani, inicio':'Casa Chani, accueil','Secciones':'Sections','Idioma':'Langue',
+'La casa':'La maison','Galería':'Galerie','Servicios':'Équipements','Ubicación':'Emplacement','Reservar':'Réserver',
+'Tu refugio cerca del mar<br>Descansa · Disfruta · Conecta':'Votre refuge près de la mer<br>Détente · Plaisir · Connexion',
+'Quiero reservar':'Je réserve','Ver fotos':'Voir les photos',
+'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'Façade de Casa Chani illuminée au coucher du soleil, avec palmiers et jardin de gravier',
+'Tu casa en la costa':'Votre maison sur la côte',
+'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrivez, posez vos valises et prenez votre temps. Casa Chani est une maison entière pouvant accueillir 8 personnes ; si votre groupe est plus grand, contactez-nous et nous trouverons une solution ensemble. La plage est à quelques pas par un accès public et, en voiture, vous êtes à 2 minutes des restaurants de plage (enramadas) de Playa Barra de Potosí, à 5 de ceux de Playa Blanca et à 10 de ceux de Playa Larga.',
+'huéspedes':'voyageurs','casa completa; grupos más grandes, previa consulta':'maison entière ; groupes plus grands sur demande',
+'recámaras':'chambres','cama matrimonial en cada una, más sofás':'un lit double dans chacune, plus des canapés',
+'baños completos':'salles de bains complètes','con agua caliente':'avec eau chaude',
+'cocinas equipadas':'cuisines équipées','una interior y una exterior privada con asador':'une intérieure et une extérieure privée avec barbecue',
+'playas con enramadas':'plages avec restaurants de plage','a pocos minutos en carro':'à quelques minutes en voiture',
+'Sala y comedor con techo de madera y mesa de tronco':'Salon et salle à manger avec plafond en bois et table en tronc',
+'Terraza de noche con luces colgantes y mesa larga':'Terrasse de nuit avec guirlandes lumineuses et grande table',
+'Filtrar fotos por espacio':'Filtrer les photos par espace',
+'Lo que encuentras':'Ce que vous trouverez','Comodidades':'Confort',
+'Wifi y área para trabajar':'Wi-Fi et espace de travail','Aire acondicionado y ventiladores de techo':'Climatisation et ventilateurs de plafond',
+'Televisión':'Télévision','Lavadora':'Lave-linge','Estacionamiento gratuito':'Parking gratuit','Regadera exterior':'Douche extérieure',
+'Cocinas':'Cuisines',
+'Cocina interior equipada con ollas, sartenes, platos y cubiertos':'Cuisine intérieure équipée de casseroles, poêles, vaisselle et couverts',
+'Cocina exterior privada con chimenea, asador, barra y comedor al aire libre':'Cuisine extérieure privée avec cheminée, barbecue, bar et coin repas en plein air',
+'Refrigerador y congelador':'Réfrigérateur et congélateur','Cafetera de filtro':'Cafetière à filtre',
+'Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada':'Service de courses sur accord préalable : nous faisons vos achats et vous les trouverez à la maison à votre arrivée',
+'Reglas de la casa':'Règlement intérieur',
+'Capacidad para 8 huéspedes; grupos más grandes, previa consulta':'Capacité de 8 personnes ; groupes plus grands sur demande',
+'Somos pet friendly, pero se tiene que llegar a un acuerdo':'Animaux bienvenus, sous réserve d’un accord préalable',
+'No fumar ni vapear':'Interdiction de fumer et de vapoter','No fiestas ni eventos':'Pas de fêtes ni d’événements',
+'El aire acondicionado no se usa todo el día (genera costo extra)':'La climatisation ne doit pas fonctionner toute la journée (frais supplémentaires)',
+'Hay una cámara exterior hacia el patio principal':'Une caméra extérieure est orientée vers la cour principale',
+'Entrada de la casa con palmeras y cielo naranja al atardecer':'Entrée de la maison avec palmiers et ciel orangé au coucher du soleil',
+'Barra de Potosí, Guerrero, en la costa cercana a Zihuatanejo. La playa está a unos pasos de la casa por un acceso público, y las enramadas de las playas cercanas quedan a pocos minutos en carro:':'Barra de Potosí, Guerrero, sur la côte près de Zihuatanejo. La plage est à quelques pas de la maison par un accès public, et les restaurants de plage des plages voisines sont à quelques minutes en voiture :',
+'Playa a unos pasos':'Plage à quelques pas','caminando, por acceso público':'à pied, par un accès public',
+'Enramadas de Playa Barra de Potosí':'Restaurants de plage de Playa Barra de Potosí','Enramadas de Playa Blanca':'Restaurants de plage de Playa Blanca','Enramadas de Playa Larga':'Restaurants de plage de Playa Larga',
+'2 minutos en carro':'2 minutes en voiture','5 minutos en carro':'5 minutes en voiture','10 minutos en carro':'10 minutes en voiture',
+'Cómo llegar':'Itinéraire','Abrir en Google Maps':'Ouvrir dans Google Maps',
+'Aparta tus fechas':'Réservez vos dates',
+'Mándanos tus fechas de llegada y salida, y cuántas personas vienen. Con gusto te cotizamos.':'Envoyez-nous vos dates d’arrivée et de départ, ainsi que le nombre de personnes. Nous vous enverrons volontiers un devis.',
+'También nos puedes contactar por:':'Vous pouvez aussi nous contacter par :',
+'Instagram: <b>Casa Chani</b>':'Instagram : <b>Casa Chani</b>','Facebook: <b>Casa Chani</b>':'Facebook : <b>Casa Chani</b>',
+'Llamar: 220 586 0641':'Appeler : +52 220 586 0641',
+'Llegada':'Arrivée','Salida':'Départ','Huéspedes':'Voyageurs','Mascotas':'Animaux',
+'El precio se puede ajustar según la cantidad de huéspedes.':'Le prix peut être ajusté selon le nombre de voyageurs.',
+'Somos pet friendly, pero se tiene que llegar a un acuerdo.':'Les animaux sont les bienvenus, sous réserve d’un accord préalable.',
+'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'Sur accord préalable, vos courses peuvent vous attendre à la maison à votre arrivée.',
+'Enviar por WhatsApp':'Envoyer par WhatsApp','Logo de Casa Chani':'Logo de Casa Chani','Te esperamos ♡':'À bientôt ♡',
+'Fotos de Casa Chani':'Photos de Casa Chani','Cerrar':'Fermer','Foto anterior':'Photo précédente','Foto siguiente':'Photo suivante',
+'Abrir menú':'Ouvrir le menu','Cerrar menú':'Fermer le menu','Activar sonido':'Activer le son','Silenciar sonido':'Couper le son',
+'Todo':'Tout','Exterior':'Extérieur','Sala':'Salon','Cocina':'Cuisine','Recámaras':'Chambres','Baños':'Salles de bains',
+'Fachada al atardecer':'Façade au coucher du soleil','Terraza de noche':'Terrasse de nuit','Entrada':'Entrée','Sala y comedor':'Salon et salle à manger','Recibidor':'Hall d’entrée','Cocina interior':'Cuisine intérieure',
+'Recámara 1':'Chambre 1','Recámara 2':'Chambre 2','Recámara 3':'Chambre 3','Baño 1':'Salle de bains 1','Baño 2':'Salle de bains 2','Área de lavado':'Buanderie',
+'Elige':'Choisir','Más de 8 (a consultar)':'Plus de 8 (sur demande)',
+'Elige tus fechas y cuántos serán.':'Choisissez vos dates et le nombre de voyageurs.','Elige tu fecha de llegada.':'Choisissez votre date d’arrivée.',
+'La fecha de llegada ya pasó. Elige otra.':'Cette date d’arrivée est passée. Choisissez-en une autre.','Elige tu fecha de salida.':'Choisissez votre date de départ.',
+'La salida debe ser después de la llegada.':'Le départ doit être après l’arrivée.','Elige cuántos huéspedes serán.':'Choisissez le nombre de voyageurs.',
+'Escribe cuántas mascotas llevan, o 0 si no llevan.':'Indiquez le nombre d’animaux, ou 0 si aucun.'
+},
+zh:{
+'Saltar al contenido':'跳到主要内容','Casa Chani, inicio':'Casa Chani 首页','Secciones':'页面导航','Idioma':'语言',
+'La casa':'房屋','Galería':'相册','Servicios':'设施','Ubicación':'位置','Reservar':'预订',
+'Tu refugio cerca del mar<br>Descansa · Disfruta · Conecta':'您的海边居所<br>休憩 · 享受 · 相聚',
+'Quiero reservar':'我要预订','Ver fotos':'查看照片',
+'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'日落时分灯光亮起的 Casa Chani 外观，棕榈树与碎石花园',
+'Tu casa en la costa':'您在海岸的家',
+'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'放下行李，放慢脚步。Casa Chani 是整栋出租的房屋，可入住 8 位客人；如果您的团队人数更多，欢迎咨询，我们一起商量。经公共通道步行几步即到海滩；开车 2 分钟可到 Barra de Potosí 海滩的海边餐棚（enramadas），5 分钟到 Playa Blanca 海滩，10 分钟到 Playa Larga 海滩。',
+'huéspedes':'位客人','casa completa; grupos más grandes, previa consulta':'整栋房屋；更大团队可咨询',
+'recámaras':'间卧室','cama matrimonial en cada una, más sofás':'每间一张双人床，另有沙发',
+'baños completos':'间完整浴室','con agua caliente':'有热水',
+'cocinas equipadas':'个设备齐全的厨房','una interior y una exterior privada con asador':'一个室内厨房，一个带烧烤炉的私人户外厨房',
+'playas con enramadas':'个有海边餐棚的海滩','a pocos minutos en carro':'开车几分钟即到',
+'Sala y comedor con techo de madera y mesa de tronco':'木质天花板的客厅与餐厅，配原木餐桌',
+'Terraza de noche con luces colgantes y mesa larga':'夜晚的露台，挂着串灯，配长餐桌',
+'Filtrar fotos por espacio':'按空间筛选照片',
+'Lo que encuentras':'房屋设施','Comodidades':'舒适设施',
+'Wifi y área para trabajar':'Wi-Fi 与办公区','Aire acondicionado y ventiladores de techo':'空调与吊扇',
+'Televisión':'电视','Lavadora':'洗衣机','Estacionamiento gratuito':'免费停车','Regadera exterior':'户外淋浴',
+'Cocinas':'厨房',
+'Cocina interior equipada con ollas, sartenes, platos y cubiertos':'室内厨房，配有锅具、平底锅、餐盘和餐具',
+'Cocina exterior privada con chimenea, asador, barra y comedor al aire libre':'私人户外厨房，设有壁炉、烧烤炉、吧台和露天用餐区',
+'Refrigerador y congelador':'冰箱与冷冻柜','Cafetera de filtro':'滴滤咖啡机',
+'Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada':'代购食品服务（需提前约定）：我们为您采购，您抵达时即可在屋内取用',
+'Reglas de la casa':'入住须知',
+'Capacidad para 8 huéspedes; grupos más grandes, previa consulta':'可住 8 位客人；更大团队可咨询',
+'Somos pet friendly, pero se tiene que llegar a un acuerdo':'欢迎携带宠物，但需事先商定',
+'No fumar ni vapear':'禁止吸烟和电子烟','No fiestas ni eventos':'禁止聚会和活动',
+'El aire acondicionado no se usa todo el día (genera costo extra)':'空调不可全天使用（会产生额外费用）',
+'Hay una cámara exterior hacia el patio principal':'室外有一个摄像头朝向主庭院',
+'Entrada de la casa con palmeras y cielo naranja al atardecer':'房屋入口，棕榈树与橙色的黄昏天空',
+'Barra de Potosí, Guerrero, en la costa cercana a Zihuatanejo. La playa está a unos pasos de la casa por un acceso público, y las enramadas de las playas cercanas quedan a pocos minutos en carro:':'位于格雷罗州 Barra de Potosí，靠近芝华塔尼欧（Zihuatanejo）的海岸。经公共通道步行几步即到海滩，附近海滩的海边餐棚开车几分钟即到：',
+'Playa a unos pasos':'海滩近在咫尺','caminando, por acceso público':'步行，经公共通道',
+'Enramadas de Playa Barra de Potosí':'Barra de Potosí 海滩餐棚','Enramadas de Playa Blanca':'Playa Blanca 海滩餐棚','Enramadas de Playa Larga':'Playa Larga 海滩餐棚',
+'2 minutos en carro':'车程 2 分钟','5 minutos en carro':'车程 5 分钟','10 minutos en carro':'车程 10 分钟',
+'Cómo llegar':'路线导航','Abrir en Google Maps':'在 Google 地图中打开',
+'Aparta tus fechas':'预订您的日期',
+'Mándanos tus fechas de llegada y salida, y cuántas personas vienen. Con gusto te cotizamos.':'请告诉我们您的入住和退房日期以及入住人数，我们很乐意为您报价。',
+'También nos puedes contactar por:':'您也可以通过以下方式联系我们：',
+'Instagram: <b>Casa Chani</b>':'Instagram：<b>Casa Chani</b>','Facebook: <b>Casa Chani</b>':'Facebook：<b>Casa Chani</b>',
+'Llamar: 220 586 0641':'致电：+52 220 586 0641',
+'Llegada':'入住日期','Salida':'退房日期','Huéspedes':'入住人数','Mascotas':'宠物',
+'El precio se puede ajustar según la cantidad de huéspedes.':'价格可根据入住人数调整。',
+'Somos pet friendly, pero se tiene que llegar a un acuerdo.':'欢迎携带宠物，但需事先商定。',
+'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'经事先约定，我们可在您抵达前将食品备好放在屋内。',
+'Enviar por WhatsApp':'通过 WhatsApp 发送','Logo de Casa Chani':'Casa Chani 标志','Te esperamos ♡':'期待您的光临 ♡',
+'Fotos de Casa Chani':'Casa Chani 照片','Cerrar':'关闭','Foto anterior':'上一张','Foto siguiente':'下一张',
+'Abrir menú':'打开菜单','Cerrar menú':'关闭菜单','Activar sonido':'开启声音','Silenciar sonido':'关闭声音',
+'Todo':'全部','Exterior':'户外','Sala':'客厅','Cocina':'厨房','Recámaras':'卧室','Baños':'浴室',
+'Fachada al atardecer':'日落时的外观','Terraza de noche':'夜晚的露台','Entrada':'入口','Sala y comedor':'客厅与餐厅','Recibidor':'门厅','Cocina interior':'室内厨房',
+'Recámara 1':'卧室 1','Recámara 2':'卧室 2','Recámara 3':'卧室 3','Baño 1':'浴室 1','Baño 2':'浴室 2','Área de lavado':'洗衣区',
+'Elige':'请选择','Más de 8 (a consultar)':'8 人以上（需咨询）',
+'Elige tus fechas y cuántos serán.':'请选择日期和入住人数。','Elige tu fecha de llegada.':'请选择入住日期。',
+'La fecha de llegada ya pasó. Elige otra.':'入住日期已过，请重新选择。','Elige tu fecha de salida.':'请选择退房日期。',
+'La salida debe ser después de la llegada.':'退房日期必须晚于入住日期。','Elige cuántos huéspedes serán.':'请选择入住人数。',
+'Escribe cuántas mascotas llevan, o 0 si no llevan.':'请填写携带宠物的数量，没有请填 0。'
+}};
+/* La categoría "Servicios" de la galería es el área de lavado, no la sección de servicios */
+const CAT_SERV={es:'Servicios',en:'Laundry',fr:'Buanderie',zh:'洗衣区'};
+/* Frases con números y el mensaje de WhatsApp, en cada idioma */
+const D={
+es:{noches:n=>`${n} ${n===1?'noche':'noches'}`,personas:n=>`${n} ${n===1?'persona':'personas'}`,mas8:'más de 8 personas',mascotas:n=>`${n} ${n===1?'mascota':'mascotas'}`,
+  cuenta:(i,n)=>`${i} de ${n}`,ampliar:t=>`Ampliar foto: ${t}`,vista:(i,t)=>`Ampliar vista ${i} de ${t}`,
+  hola:'Hola, quiero informes de Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Llegada: ${ll}\nSalida: ${sa} (${no})\nHuéspedes: ${hu}\nMascotas: ${ma}`,grupo:'más de 8 (quisiera consultar si es posible)',sinMascotas:'no llevamos'},
+en:{noches:n=>`${n} ${n===1?'night':'nights'}`,personas:n=>`${n} ${n===1?'person':'people'}`,mas8:'more than 8 people',mascotas:n=>`${n} ${n===1?'pet':'pets'}`,
+  cuenta:(i,n)=>`${i} of ${n}`,ampliar:t=>`Enlarge photo: ${t}`,vista:(i,t)=>`Enlarge view ${i} of ${t}`,
+  hola:'Hello, I’d like information about Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Check-in: ${ll}\nCheck-out: ${sa} (${no})\nGuests: ${hu}\nPets: ${ma}`,grupo:'more than 8 (I’d like to ask if it’s possible)',sinMascotas:'none'},
+fr:{noches:n=>`${n} ${n===1?'nuit':'nuits'}`,personas:n=>`${n} ${n===1?'personne':'personnes'}`,mas8:'plus de 8 personnes',mascotas:n=>`${n} ${n===1?'animal':'animaux'}`,
+  cuenta:(i,n)=>`${i} sur ${n}`,ampliar:t=>`Agrandir la photo : ${t}`,vista:(i,t)=>`Agrandir la vue ${i} de ${t}`,
+  hola:'Bonjour, je souhaite des informations sur Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Arrivée : ${ll}\nDépart : ${sa} (${no})\nVoyageurs : ${hu}\nAnimaux : ${ma}`,grupo:'plus de 8 (j’aimerais savoir si c’est possible)',sinMascotas:'aucun'},
+zh:{noches:n=>`${n} 晚`,personas:n=>`${n} 人`,mas8:'8 人以上',mascotas:n=>`${n} 只宠物`,
+  cuenta:(i,n)=>`${i} / ${n}`,ampliar:t=>`放大照片：${t}`,vista:(i,t)=>`放大 ${t} 景观 ${i}`,
+  hola:'您好，我想了解 Casa Chani 的信息。',msg:(ll,sa,no,hu,ma)=>`入住：${ll}\n退房：${sa}（${no}）\n人数：${hu}\n宠物：${ma}`,grupo:'8 人以上（想咨询是否可以）',sinMascotas:'无'}
+};
+let idioma='es';
+const tr=s=>idioma==='es'?s:(T[idioma][s]??s);
+const textos=[...document.querySelectorAll('[data-t]')],atributos=[...document.querySelectorAll('[data-ta]')];
+for(const e of textos)e.dataset.es=e.innerHTML.trim();
+for(const e of atributos)e.dataset.esa=e.getAttribute(e.dataset.ta);
+const elegido=()=>{
+  try{const q=new URLSearchParams(location.search).get('lang');if(D[q])return q;const g=localStorage.getItem('casachani-idioma');if(D[g])return g}catch{}
+  const n=(navigator.languages||[navigator.language||'es']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>D[x]);
+  return n||'es';
+};
+
 /* Menú en celular */
 const menu=$('menu'),abre=$('abre');
-const verMenu=v=>{menu.classList.toggle('ver',v);abre.setAttribute('aria-expanded',v);abre.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú');abre.querySelector('use').setAttribute('href',v?'#x':'#tres')};
+const verMenu=v=>{menu.classList.toggle('ver',v);abre.setAttribute('aria-expanded',v);abre.setAttribute('aria-label',tr(v?'Cerrar menú':'Abrir menú'));abre.querySelector('use').setAttribute('href',v?'#x':'#tres')};
 abre.onclick=()=>verMenu(!menu.classList.contains('ver'));
 menu.onclick=e=>{if(e.target.closest('a'))verMenu(false)};
 document.addEventListener('click',e=>{if(!e.target.closest('.barra'))verMenu(false)});
@@ -361,27 +592,30 @@ const fotos=[
 ['recamara-1','Recámaras','Recámara 1'],['recamara-2','Recámaras','Recámara 2'],['recamara-3','Recámaras','Recámara 3'],
 ['bano-completo-1','Baños','Baño 1'],['bano-completo-2','Baños','Baño 2'],['area-de-lavado','Servicios','Área de lavado']];
 const gal=$('gal'),filtros=$('filtros'),visor=$('visor');
-let lista=fotos,n=0;
-gal.innerHTML=fotos.map(([f,,t,h],i)=>`<button type="button" data-i="${i}"${h?' class="h"':''} aria-label="Ampliar foto: ${t}"><img src="img/${f}.jpg" alt="" loading="lazy"><span>${t}</span></button>`).join('');
-filtros.innerHTML=['Todo',...new Set(fotos.map(f=>f[1]))].map((c,i)=>`<button type="button" aria-pressed="${!i}">${c}</button>`).join('');
-filtros.onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  const c=b.textContent,todo=c==='Todo';
-  for(const x of filtros.children)x.setAttribute('aria-pressed',x===b);
-  lista=todo?fotos:fotos.filter(f=>f[1]===c);
+let lista=fotos,n=0,cat='';
+const nombreCat=c=>c==='Servicios'?CAT_SERV[idioma]:tr(c);
+const filtra=()=>{
+  lista=cat?fotos.filter(f=>f[1]===cat):fotos;
+  for(const x of filtros.children)x.setAttribute('aria-pressed',x.dataset.c===cat);
   for(const g of gal.children)g.hidden=!lista.includes(fotos[g.dataset.i]);
 };
+const pintaGal=()=>{
+  gal.innerHTML=fotos.map(([f,,t,h],i)=>`<button type="button" data-i="${i}"${h?' class="h"':''} aria-label="${D[idioma].ampliar(tr(t))}"><img src="img/${f}.jpg" alt="" loading="lazy"><span>${tr(t)}</span></button>`).join('');
+  filtros.innerHTML=['',...new Set(fotos.map(f=>f[1]))].map(c=>`<button type="button" data-c="${c}">${c?nombreCat(c):tr('Todo')}</button>`).join('');
+  filtra();
+};
+filtros.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;filtra()};
 /* Vistas de Barra de Potosí: [archivo, , título, ancho/alto] */
 const barra=[['barra-1',,'Barra de Potosí',960/718],['barra-2',,'Barra de Potosí',704/436],['barra-3',,'Barra de Potosí',504/608]];
 const ruta=f=>`img/${f}.jpg`;
 const vistas=$('vistas');
-vistas.innerHTML=barra.map(([f,,t,a],i)=>`<button type="button" data-i="${i}" style="--a:${a.toFixed(3)}" aria-label="Ampliar vista ${i+1} de ${t}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('');
+const pintaVistas=()=>{vistas.innerHTML=barra.map(([f,,t,a],i)=>`<button type="button" data-i="${i}" style="--a:${a.toFixed(3)}" aria-label="${D[idioma].vista(i+1,t)}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('')};
 let serie=fotos;
 const pon=i=>{
   n=(i+serie.length)%serie.length;
   const [f,,t]=serie[n];
-  $('grande').src=ruta(f);$('grande').alt=t;
-  $('titulo').textContent=t;$('cuenta').textContent=`${n+1} de ${serie.length}`;
+  $('grande').src=ruta(f);$('grande').alt=tr(t);
+  $('titulo').textContent=tr(t);$('cuenta').textContent=D[idioma].cuenta(n+1,serie.length);
 };
 const amplia=(s,i)=>{serie=s;pon(i);visor.showModal();document.documentElement.style.overflow='hidden'};
 gal.onclick=e=>{const b=e.target.closest('button');if(b)amplia(lista,lista.indexOf(fotos[b.dataset.i]))};
@@ -401,33 +635,41 @@ $('marco').addEventListener('touchend',e=>{
 
 /* Cotización por WhatsApp */
 const llega=$('llega'),sale=$('sale'),gente=$('gente-n'),nota=$('nota'),enviar=$('enviar');
-gente.innerHTML='<option value="">Elige</option>'+Array.from({length:8},(_,i)=>`<option value="${i+1}">${i+1} ${i?'personas':'persona'}</option>`).join('')+'<option value="mas">Más de 8 (a consultar)</option>';
+const pintaGente=()=>{const v=gente.value;gente.innerHTML=`<option value="">${tr('Elige')}</option>`+Array.from({length:8},(_,i)=>`<option value="${i+1}">${D[idioma].personas(i+1)}</option>`).join('')+`<option value="mas">${tr('Más de 8 (a consultar)')}</option>`;gente.value=v};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dia=s=>{const [a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
 const mas1=s=>{const d=dia(s);d.setDate(d.getDate()+1);return iso(d)};
-const bonita=s=>dia(s).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const regional=l=>IDIOMAS.find(x=>x[0]===l)[2];
+const bonita=(s,l=idioma)=>dia(s).toLocaleDateString(regional(l),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const falla=()=>{
   const hoy=iso(new Date());
-  if(!llega.value)return[llega,'Elige tu fecha de llegada.'];
-  if(llega.value<hoy)return[llega,'La fecha de llegada ya pasó. Elige otra.'];
-  if(!sale.value)return[sale,'Elige tu fecha de salida.'];
-  if(sale.value<=llega.value)return[sale,'La salida debe ser después de la llegada.'];
-  if(!gente.value)return[gente,'Elige cuántos huéspedes serán.'];
-  if(!/^\d*$/.test(mascotas.value)||mascotas.validity.badInput)return[mascotas,'Escribe cuántas mascotas llevan, o 0 si no llevan.'];
+  if(!llega.value)return[llega,tr('Elige tu fecha de llegada.')];
+  if(llega.value<hoy)return[llega,tr('La fecha de llegada ya pasó. Elige otra.')];
+  if(!sale.value)return[sale,tr('Elige tu fecha de salida.')];
+  if(sale.value<=llega.value)return[sale,tr('La salida debe ser después de la llegada.')];
+  if(!gente.value)return[gente,tr('Elige cuántos huéspedes serán.')];
+  if(!/^\d*$/.test(mascotas.value)||mascotas.validity.badInput)return[mascotas,tr('Escribe cuántas mascotas llevan, o 0 si no llevan.')];
   return null;
 };
+/* Mensaje de WhatsApp: en el idioma del huésped y, si no es español, también en español para el anfitrión */
+const WA='https://wa.me/522205860641?text=';
+const mensaje=(l,datos)=>{
+  const d=D[l];if(!datos)return d.hola;
+  const {noches,grupo,p,m}=datos;
+  return `${d.hola}\n\n${d.msg(bonita(llega.value,l),bonita(sale.value,l),d.noches(noches),grupo?d.grupo:p,m||d.sinMascotas)}`;
+};
+const enlaceWA=datos=>WA+encodeURIComponent(idioma==='es'?mensaje('es',datos):`${mensaje(idioma,datos)}\n\n— Español —\n${mensaje('es',datos)}`);
 const pinta=(estricto=false)=>{
   const hoy=iso(new Date());
   llega.min=hoy;sale.min=mas1(llega.value||hoy);
   const f=falla(),visible=f&&(estricto||f[0].value);
   for(const c of[llega,sale,gente,mascotas])c.setAttribute('aria-invalid',!!visible&&f[0]===c);
   nota.classList.toggle('mal',!!visible);
-  if(f){nota.textContent=visible?f[1]:'Elige tus fechas y cuántos serán.';return f}
-  const noches=Math.round((dia(sale.value)-dia(llega.value))/864e5),grupo=gente.value==='mas',p=+gente.value,m=+mascotas.value;
-  const cuantas=`${noches} ${noches===1?'noche':'noches'}`,quienes=grupo?'más de 8 personas':`${p} ${p===1?'persona':'personas'}`;
-  nota.textContent=`${cuantas}, ${quienes}${m?`, ${m} ${m===1?'mascota':'mascotas'}`:''}.`;
-  enviar.href='https://wa.me/522205860641?text='+encodeURIComponent(
-    `Hola, quiero informes de Casa Chani.\n\nLlegada: ${bonita(llega.value)}\nSalida: ${bonita(sale.value)} (${cuantas})\nHuéspedes: ${grupo?'más de 8 (quisiera consultar si es posible)':p}\nMascotas: ${m||'no llevamos'}`);
+  if(f){nota.textContent=visible?f[1]:tr('Elige tus fechas y cuántos serán.');enviar.href=enlaceWA();return f}
+  const noches=Math.round((dia(sale.value)-dia(llega.value))/864e5),grupo=gente.value==='mas',p=+gente.value,m=+mascotas.value,d=D[idioma];
+  const sep=idioma==='zh'?'，':', ',fin=idioma==='zh'?'。':'.';
+  nota.textContent=`${d.noches(noches)}${sep}${grupo?d.mas8:d.personas(p)}${m?`${sep}${d.mascotas(m)}`:''}${fin}`;
+  enviar.href=enlaceWA({noches,grupo,p,m});
   return null;
 };
 const mascotas=$('mascotas'),forma=$('forma');
@@ -483,7 +725,7 @@ const mira=()=>{const v=visor.open||enVista.size>0;if(v!==viendo){viendo=v;mezcl
 const ojo=new IntersectionObserver(es=>{for(const e of es)enVista[e.isIntersecting?'add':'delete'](e.target);mira()},{rootMargin:'-30% 0px -30% 0px'});
 ojo.observe(gal);ojo.observe(vistas);
 new MutationObserver(mira).observe(visor,{attributes:true,attributeFilter:['open']});
-const pintaSon=()=>{const t=encendido?'Silenciar sonido':'Activar sonido';bSon.setAttribute('aria-label',t);bSon.title=t;bSon.querySelector('use').setAttribute('href',encendido?'#suena':'#calla')};
+const pintaSon=()=>{const t=tr(encendido?'Silenciar sonido':'Activar sonido');bSon.setAttribute('aria-label',t);bSon.title=t;bSon.querySelector('use').setAttribute('href',encendido?'#suena':'#calla')};
 const suena=v=>{
   if(!Audio_)return;
   clearTimeout(pausa);encendido=v;
@@ -512,7 +754,32 @@ document.addEventListener('visibilitychange',()=>{if(ac&&encendido)document.hidd
 forma.addEventListener('input',()=>pinta());
 forma.addEventListener('submit',e=>{e.preventDefault();enviar.click()});
 enviar.addEventListener('click',e=>{const f=pinta(true);if(f){e.preventDefault();f[0].focus()}});
-pinta();
+
+/* Cambiar de idioma */
+const lang=$('lang'),lista_=$('idiomas'),filas=[...document.querySelectorAll('.idiomas-fila')];
+lista_.innerHTML=IDIOMAS.map(([c,nom])=>`<button type="button" data-l="${c}" lang="${c}"><small>${c.toUpperCase()}</small>${nom}</button>`).join('');
+for(const f of filas)f.innerHTML=IDIOMAS.map(([c,nom])=>`<button type="button" data-l="${c}" lang="${c}">${nom}</button>`).join('');
+const verIdiomas=v=>{lista_.hidden=!v;lang.setAttribute('aria-expanded',v)};
+const aplica=l=>{
+  idioma=l;document.documentElement.lang=regional(l);
+  for(const e of textos)e.innerHTML=tr(e.dataset.es);
+  for(const e of atributos)e.setAttribute(e.dataset.ta,tr(e.dataset.esa));
+  pintaGal();pintaVistas();pintaGente();pintaSon();
+  abre.setAttribute('aria-label',tr(menu.classList.contains('ver')?'Cerrar menú':'Abrir menú'));
+  $('lang-cod').textContent=l.toUpperCase();lang.setAttribute('aria-label',`${tr('Idioma')}: ${IDIOMAS.find(x=>x[0]===l)[1]}`);
+  for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-current',b.dataset.l===l);
+  $('wa').href=enlaceWA();
+  if(visor.open)pon(n);
+  pinta();
+};
+const elige=l=>{aplica(l);try{localStorage.setItem('casachani-idioma',l)}catch{}};
+lang.onclick=()=>verIdiomas(lista_.hidden);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-l]');if(b){elige(b.dataset.l);verIdiomas(false);return}
+  if(!e.target.closest('.idioma'))verIdiomas(false);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lista_.hidden){verIdiomas(false);lang.focus()}});
+aplica(elegido());
 }
 </script>
 </body>
