@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casa Chani</title>
 <meta name="claude:search" content="Página de una casa vacacional llamada Casa Chani en Barra de Potosí, Guerrero. Muestra galería de fotos por espacio, servicios, reglas, playas cercanas, cómo llegar y un formulario para elegir días, huéspedes y mascotas y pedir cotización por WhatsApp. Suena oleaje mientras se ven las fotos y se puede silenciar. Estilo playero en crema, azul marino y dorado.">
-<meta name="description" content="Casa completa para 8 huéspedes (grupos más grandes, previa consulta) en Barra de Potosí, Guerrero, con la playa a unos pasos por acceso público y las enramadas de tres playas a pocos minutos en carro. 3 recámaras, 2 baños, cocina interior, cocina exterior con asador y terraza.">
+<meta name="description" content="Casa completa para 6 huéspedes (grupos más grandes, previa consulta) en Barra de Potosí, Guerrero, con la playa a unos pasos por acceso público y las enramadas de tres playas a pocos minutos en carro. 3 recámaras, 2 baños, cocina interior, cocina exterior con asador y terraza.">
 <meta name="theme-color" content="#faf2ed">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,9 +256,9 @@ form .btn{width:100%}
 <section class="banda" id="casa"><div class="ancho casa">
 <div>
 <h2 data-t>Tu casa en la costa</h2>
-<p class="lead" data-t>Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.</p>
+<p class="lead" data-t>Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.</p>
 <dl class="cifras">
-<div><dt>8</dt><dd><b data-t>huéspedes</b><span data-t>casa completa; grupos más grandes, previa consulta</span></dd></div>
+<div><dt>6</dt><dd><b data-t>huéspedes</b><span data-t>casa completa; grupos más grandes, previa consulta</span></dd></div>
 <div><dt>3</dt><dd><b data-t>recámaras</b><span data-t>cama matrimonial en cada una, más sofás</span></dd></div>
 <div><dt>2</dt><dd><b data-t>baños completos</b><span data-t>con agua caliente</span></dd></div>
 <div><dt>2</dt><dd><b data-t>cocinas equipadas</b><span data-t>una interior y una exterior privada con asador</span></dd></div>
@@ -298,8 +298,8 @@ form .btn{width:100%}
 <div class="reglas">
 <h3 data-t>Reglas de la casa</h3>
 <ul>
-<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg><span data-t>Capacidad para 8 huéspedes; grupos más grandes, previa consulta</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg><span data-t>Somos pet friendly, pero se tiene que llegar a un acuerdo</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#gente"/></svg><span data-t>Capacidad para 6 huéspedes; grupos más grandes, previa consulta</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg><span data-t>Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#nofumar"/></svg><span data-t>No fumar ni vapear</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#nofiesta"/></svg><span data-t>No fiestas ni eventos</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#aire"/></svg><span data-t>El aire acondicionado no se usa todo el día (genera costo extra)</span></li>
@@ -341,10 +341,10 @@ form .btn{width:100%}
 <label class="c"><span data-t>Llegada</span><input type="date" id="llega" required aria-describedby="nota"></label>
 <label class="c"><span data-t>Salida</span><input type="date" id="sale" required aria-describedby="nota"></label>
 <label class="c"><span data-t>Huéspedes</span><select id="gente-n" required aria-describedby="nota"></select></label>
-<label class="c"><span data-t>Mascotas</span><input type="number" id="mascotas" min="0" step="1" value="0" inputmode="numeric" aria-describedby="nota"></label>
+<label class="c"><span data-t>Mascotas</span><input type="number" id="mascotas" min="0" max="2" step="1" value="0" inputmode="numeric" aria-describedby="nota"></label>
 <ul class="avisos todo">
 <li><svg class="i" aria-hidden="true"><use href="#gente"/></svg><span data-t>El precio se puede ajustar según la cantidad de huéspedes.</span></li>
-<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg><span data-t>Somos pet friendly, pero se tiene que llegar a un acuerdo.</span></li>
+<li><svg class="i" aria-hidden="true"><use href="#pata"/></svg><span data-t>Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo.</span></li>
 <li><svg class="i" aria-hidden="true"><use href="#bolsa"/></svg><span data-t>Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.</span></li>
 </ul>
 <p class="nota todo" id="nota" aria-live="polite">Elige tus fechas y cuántos serán.</p>
@@ -385,7 +385,7 @@ en:{
 'Quiero reservar':'Book your stay','Ver fotos':'See photos',
 'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'Casa Chani’s façade lit up at sunset, with palm trees and a gravel garden',
 'Tu casa en la costa':'Your home on the coast',
-'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrive, drop your bags and slow down. Casa Chani is an entire house for 8 guests; if your group is larger, just ask and we’ll work it out with you. The beach is just steps away through a public access, and by car you’re 2 minutes from the beachfront restaurants (enramadas) of Playa Barra de Potosí, 5 from those of Playa Blanca and 10 from those of Playa Larga.',
+'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrive, drop your bags and slow down. Casa Chani is an entire house for 6 guests; if your group is larger, just ask and we’ll work it out with you. The beach is just steps away through a public access, and by car you’re 2 minutes from the beachfront restaurants (enramadas) of Playa Barra de Potosí, 5 from those of Playa Blanca and 10 from those of Playa Larga.',
 'huéspedes':'guests','casa completa; grupos más grandes, previa consulta':'entire house; larger groups on request',
 'recámaras':'bedrooms','cama matrimonial en cada una, más sofás':'a double bed in each, plus sofas',
 'baños completos':'full bathrooms','con agua caliente':'with hot water',
@@ -403,8 +403,8 @@ en:{
 'Refrigerador y congelador':'Refrigerator and freezer','Cafetera de filtro':'Drip coffee maker',
 'Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada':'Grocery service by prior arrangement: we do your shopping and you’ll find it at the house when you arrive',
 'Reglas de la casa':'House rules',
-'Capacidad para 8 huéspedes; grupos más grandes, previa consulta':'Capacity for 8 guests; larger groups on request',
-'Somos pet friendly, pero se tiene que llegar a un acuerdo':'Pet friendly, subject to prior agreement',
+'Capacidad para 6 huéspedes; grupos más grandes, previa consulta':'Capacity for 6 guests; larger groups on request',
+'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo':'Pet friendly (up to 2 pets), subject to prior agreement',
 'No fumar ni vapear':'No smoking or vaping','No fiestas ni eventos':'No parties or events',
 'El aire acondicionado no se usa todo el día (genera costo extra)':'Air conditioning is not to be used all day (extra charge applies)',
 'Hay una cámara exterior hacia el patio principal':'There is an outdoor camera facing the main patio',
@@ -420,7 +420,7 @@ en:{
 'Llamar: 220 586 0641':'Call: +52 220 586 0641',
 'Llegada':'Check-in','Salida':'Check-out','Huéspedes':'Guests','Mascotas':'Pets',
 'El precio se puede ajustar según la cantidad de huéspedes.':'The price can be adjusted depending on the number of guests.',
-'Somos pet friendly, pero se tiene que llegar a un acuerdo.':'We’re pet friendly, subject to prior agreement.',
+'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo.':'We’re pet friendly (up to 2 pets), subject to prior agreement.',
 'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'By prior arrangement, we can have your groceries ready at the house when you arrive.',
 'Enviar por WhatsApp':'Send via WhatsApp','Logo de Casa Chani':'Casa Chani logo','Te esperamos ♡':'See you soon ♡',
 'Fotos de Casa Chani':'Casa Chani photos','Cerrar':'Close','Foto anterior':'Previous photo','Foto siguiente':'Next photo',
@@ -428,11 +428,11 @@ en:{
 'Todo':'All','Exterior':'Outdoors','Sala':'Living room','Cocina':'Kitchen','Recámaras':'Bedrooms','Baños':'Bathrooms',
 'Fachada al atardecer':'Façade at sunset','Terraza de noche':'Terrace at night','Entrada':'Entrance','Sala y comedor':'Living and dining room','Recibidor':'Entry hall','Cocina interior':'Indoor kitchen',
 'Recámara 1':'Bedroom 1','Recámara 2':'Bedroom 2','Recámara 3':'Bedroom 3','Baño 1':'Bathroom 1','Baño 2':'Bathroom 2','Área de lavado':'Laundry area',
-'Elige':'Choose','Más de 8 (a consultar)':'More than 8 (on request)',
+'Elige':'Choose','Más de 6 (a consultar)':'More than 6 (on request)',
 'Elige tus fechas y cuántos serán.':'Choose your dates and number of guests.','Elige tu fecha de llegada.':'Choose your check-in date.',
 'La fecha de llegada ya pasó. Elige otra.':'That check-in date has passed. Please choose another.','Elige tu fecha de salida.':'Choose your check-out date.',
 'La salida debe ser después de la llegada.':'Check-out must be after check-in.','Elige cuántos huéspedes serán.':'Choose the number of guests.',
-'Escribe cuántas mascotas llevan, o 0 si no llevan.':'Enter how many pets you’re bringing, or 0 if none.'
+'Escribe cuántas mascotas llevan, o 0 si no llevan.':'Enter how many pets you’re bringing, or 0 if none.','Se aceptan máximo 2 mascotas.':'A maximum of 2 pets is allowed.'
 },
 fr:{
 'Saltar al contenido':'Aller au contenu','Casa Chani, inicio':'Casa Chani, accueil','Secciones':'Sections','Idioma':'Langue',
@@ -441,7 +441,7 @@ fr:{
 'Quiero reservar':'Je réserve','Ver fotos':'Voir les photos',
 'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'Façade de Casa Chani illuminée au coucher du soleil, avec palmiers et jardin de gravier',
 'Tu casa en la costa':'Votre maison sur la côte',
-'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrivez, posez vos valises et prenez votre temps. Casa Chani est une maison entière pouvant accueillir 8 personnes ; si votre groupe est plus grand, contactez-nous et nous trouverons une solution ensemble. La plage est à quelques pas par un accès public et, en voiture, vous êtes à 2 minutes des restaurants de plage (enramadas) de Playa Barra de Potosí, à 5 de ceux de Playa Blanca et à 10 de ceux de Playa Larga.',
+'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'Arrivez, posez vos valises et prenez votre temps. Casa Chani est une maison entière pouvant accueillir 6 personnes ; si votre groupe est plus grand, contactez-nous et nous trouverons une solution ensemble. La plage est à quelques pas par un accès public et, en voiture, vous êtes à 2 minutes des restaurants de plage (enramadas) de Playa Barra de Potosí, à 5 de ceux de Playa Blanca et à 10 de ceux de Playa Larga.',
 'huéspedes':'voyageurs','casa completa; grupos más grandes, previa consulta':'maison entière ; groupes plus grands sur demande',
 'recámaras':'chambres','cama matrimonial en cada una, más sofás':'un lit double dans chacune, plus des canapés',
 'baños completos':'salles de bains complètes','con agua caliente':'avec eau chaude',
@@ -459,8 +459,8 @@ fr:{
 'Refrigerador y congelador':'Réfrigérateur et congélateur','Cafetera de filtro':'Cafetière à filtre',
 'Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada':'Service de courses sur accord préalable : nous faisons vos achats et vous les trouverez à la maison à votre arrivée',
 'Reglas de la casa':'Règlement intérieur',
-'Capacidad para 8 huéspedes; grupos más grandes, previa consulta':'Capacité de 8 personnes ; groupes plus grands sur demande',
-'Somos pet friendly, pero se tiene que llegar a un acuerdo':'Animaux bienvenus, sous réserve d’un accord préalable',
+'Capacidad para 6 huéspedes; grupos más grandes, previa consulta':'Capacité de 6 personnes ; groupes plus grands sur demande',
+'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo':'Animaux bienvenus (2 maximum), sous réserve d’un accord préalable',
 'No fumar ni vapear':'Interdiction de fumer et de vapoter','No fiestas ni eventos':'Pas de fêtes ni d’événements',
 'El aire acondicionado no se usa todo el día (genera costo extra)':'La climatisation ne doit pas fonctionner toute la journée (frais supplémentaires)',
 'Hay una cámara exterior hacia el patio principal':'Une caméra extérieure est orientée vers la cour principale',
@@ -477,7 +477,7 @@ fr:{
 'Llamar: 220 586 0641':'Appeler : +52 220 586 0641',
 'Llegada':'Arrivée','Salida':'Départ','Huéspedes':'Voyageurs','Mascotas':'Animaux',
 'El precio se puede ajustar según la cantidad de huéspedes.':'Le prix peut être ajusté selon le nombre de voyageurs.',
-'Somos pet friendly, pero se tiene que llegar a un acuerdo.':'Les animaux sont les bienvenus, sous réserve d’un accord préalable.',
+'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo.':'Les animaux sont les bienvenus (2 maximum), sous réserve d’un accord préalable.',
 'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'Sur accord préalable, vos courses peuvent vous attendre à la maison à votre arrivée.',
 'Enviar por WhatsApp':'Envoyer par WhatsApp','Logo de Casa Chani':'Logo de Casa Chani','Te esperamos ♡':'À bientôt ♡',
 'Fotos de Casa Chani':'Photos de Casa Chani','Cerrar':'Fermer','Foto anterior':'Photo précédente','Foto siguiente':'Photo suivante',
@@ -485,11 +485,11 @@ fr:{
 'Todo':'Tout','Exterior':'Extérieur','Sala':'Salon','Cocina':'Cuisine','Recámaras':'Chambres','Baños':'Salles de bains',
 'Fachada al atardecer':'Façade au coucher du soleil','Terraza de noche':'Terrasse de nuit','Entrada':'Entrée','Sala y comedor':'Salon et salle à manger','Recibidor':'Hall d’entrée','Cocina interior':'Cuisine intérieure',
 'Recámara 1':'Chambre 1','Recámara 2':'Chambre 2','Recámara 3':'Chambre 3','Baño 1':'Salle de bains 1','Baño 2':'Salle de bains 2','Área de lavado':'Buanderie',
-'Elige':'Choisir','Más de 8 (a consultar)':'Plus de 8 (sur demande)',
+'Elige':'Choisir','Más de 6 (a consultar)':'Plus de 6 (sur demande)',
 'Elige tus fechas y cuántos serán.':'Choisissez vos dates et le nombre de voyageurs.','Elige tu fecha de llegada.':'Choisissez votre date d’arrivée.',
 'La fecha de llegada ya pasó. Elige otra.':'Cette date d’arrivée est passée. Choisissez-en une autre.','Elige tu fecha de salida.':'Choisissez votre date de départ.',
 'La salida debe ser después de la llegada.':'Le départ doit être après l’arrivée.','Elige cuántos huéspedes serán.':'Choisissez le nombre de voyageurs.',
-'Escribe cuántas mascotas llevan, o 0 si no llevan.':'Indiquez le nombre d’animaux, ou 0 si aucun.'
+'Escribe cuántas mascotas llevan, o 0 si no llevan.':'Indiquez le nombre d’animaux, ou 0 si aucun.','Se aceptan máximo 2 mascotas.':'2 animaux maximum sont acceptés.'
 },
 zh:{
 'Saltar al contenido':'跳到主要内容','Casa Chani, inicio':'Casa Chani 首页','Secciones':'页面导航','Idioma':'语言',
@@ -498,7 +498,7 @@ zh:{
 'Quiero reservar':'我要预订','Ver fotos':'查看照片',
 'Fachada de Casa Chani iluminada al atardecer, con palmeras y jardín de grava':'日落时分灯光亮起的 Casa Chani 外观，棕榈树与碎石花园',
 'Tu casa en la costa':'您在海岸的家',
-'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 8 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'放下行李，放慢脚步。Casa Chani 是整栋出租的房屋，可入住 8 位客人；如果您的团队人数更多，欢迎咨询，我们一起商量。经公共通道步行几步即到海滩；开车 2 分钟可到 Barra de Potosí 海滩的海边餐棚（enramadas），5 分钟到 Playa Blanca 海滩，10 分钟到 Playa Larga 海滩。',
+'Llega, suelta las maletas y baja el ritmo. Casa Chani es una casa completa con capacidad para 6 huéspedes; si tu grupo es más grande, consúltanos y lo vemos contigo. La playa está a unos pasos por un acceso público y, en carro, estás a 2 minutos de las enramadas de Playa Barra de Potosí, a 5 de las de Playa Blanca y a 10 de las de Playa Larga.':'放下行李，放慢脚步。Casa Chani 是整栋出租的房屋，可入住 6 位客人；如果您的团队人数更多，欢迎咨询，我们一起商量。经公共通道步行几步即到海滩；开车 2 分钟可到 Barra de Potosí 海滩的海边餐棚（enramadas），5 分钟到 Playa Blanca 海滩，10 分钟到 Playa Larga 海滩。',
 'huéspedes':'位客人','casa completa; grupos más grandes, previa consulta':'整栋房屋；更大团队可咨询',
 'recámaras':'间卧室','cama matrimonial en cada una, más sofás':'每间一张双人床，另有沙发',
 'baños completos':'间完整浴室','con agua caliente':'有热水',
@@ -516,8 +516,8 @@ zh:{
 'Refrigerador y congelador':'冰箱与冷冻柜','Cafetera de filtro':'滴滤咖啡机',
 'Servicio de despensa, previo acuerdo: hacemos tus compras y las encontrarás en la casa a tu llegada':'代购食品服务（需提前约定）：我们为您采购，您抵达时即可在屋内取用',
 'Reglas de la casa':'入住须知',
-'Capacidad para 8 huéspedes; grupos más grandes, previa consulta':'可住 8 位客人；更大团队可咨询',
-'Somos pet friendly, pero se tiene que llegar a un acuerdo':'欢迎携带宠物，但需事先商定',
+'Capacidad para 6 huéspedes; grupos más grandes, previa consulta':'可住 6 位客人；更大团队可咨询',
+'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo':'欢迎携带宠物（最多 2 只），但需事先商定',
 'No fumar ni vapear':'禁止吸烟和电子烟','No fiestas ni eventos':'禁止聚会和活动',
 'El aire acondicionado no se usa todo el día (genera costo extra)':'空调不可全天使用（会产生额外费用）',
 'Hay una cámara exterior hacia el patio principal':'室外有一个摄像头朝向主庭院',
@@ -534,7 +534,7 @@ zh:{
 'Llamar: 220 586 0641':'致电：+52 220 586 0641',
 'Llegada':'入住日期','Salida':'退房日期','Huéspedes':'入住人数','Mascotas':'宠物',
 'El precio se puede ajustar según la cantidad de huéspedes.':'价格可根据入住人数调整。',
-'Somos pet friendly, pero se tiene que llegar a un acuerdo.':'欢迎携带宠物，但需事先商定。',
+'Somos pet friendly (máximo 2 mascotas), pero se tiene que llegar a un acuerdo.':'欢迎携带宠物（最多 2 只），但需事先商定。',
 'Previo acuerdo, podemos tener tu despensa lista en la casa a tu llegada.':'经事先约定，我们可在您抵达前将食品备好放在屋内。',
 'Enviar por WhatsApp':'通过 WhatsApp 发送','Logo de Casa Chani':'Casa Chani 标志','Te esperamos ♡':'期待您的光临 ♡',
 'Fotos de Casa Chani':'Casa Chani 照片','Cerrar':'关闭','Foto anterior':'上一张','Foto siguiente':'下一张',
@@ -542,28 +542,28 @@ zh:{
 'Todo':'全部','Exterior':'户外','Sala':'客厅','Cocina':'厨房','Recámaras':'卧室','Baños':'浴室',
 'Fachada al atardecer':'日落时的外观','Terraza de noche':'夜晚的露台','Entrada':'入口','Sala y comedor':'客厅与餐厅','Recibidor':'门厅','Cocina interior':'室内厨房',
 'Recámara 1':'卧室 1','Recámara 2':'卧室 2','Recámara 3':'卧室 3','Baño 1':'浴室 1','Baño 2':'浴室 2','Área de lavado':'洗衣区',
-'Elige':'请选择','Más de 8 (a consultar)':'8 人以上（需咨询）',
+'Elige':'请选择','Más de 6 (a consultar)':'6 人以上（需咨询）',
 'Elige tus fechas y cuántos serán.':'请选择日期和入住人数。','Elige tu fecha de llegada.':'请选择入住日期。',
 'La fecha de llegada ya pasó. Elige otra.':'入住日期已过，请重新选择。','Elige tu fecha de salida.':'请选择退房日期。',
 'La salida debe ser después de la llegada.':'退房日期必须晚于入住日期。','Elige cuántos huéspedes serán.':'请选择入住人数。',
-'Escribe cuántas mascotas llevan, o 0 si no llevan.':'请填写携带宠物的数量，没有请填 0。'
+'Escribe cuántas mascotas llevan, o 0 si no llevan.':'请填写携带宠物的数量，没有请填 0。','Se aceptan máximo 2 mascotas.':'最多可携带 2 只宠物。'
 }};
 /* La categoría "Servicios" de la galería es el área de lavado, no la sección de servicios */
 const CAT_SERV={es:'Servicios',en:'Laundry',fr:'Buanderie',zh:'洗衣区'};
 /* Frases con números y el mensaje de WhatsApp, en cada idioma */
 const D={
-es:{noches:n=>`${n} ${n===1?'noche':'noches'}`,personas:n=>`${n} ${n===1?'persona':'personas'}`,mas8:'más de 8 personas',mascotas:n=>`${n} ${n===1?'mascota':'mascotas'}`,
+es:{noches:n=>`${n} ${n===1?'noche':'noches'}`,personas:n=>`${n} ${n===1?'persona':'personas'}`,mas8:'más de 6 personas',mascotas:n=>`${n} ${n===1?'mascota':'mascotas'}`,
   cuenta:(i,n)=>`${i} de ${n}`,ampliar:t=>`Ampliar foto: ${t}`,vista:(i,t)=>`Ampliar vista ${i} de ${t}`,
-  hola:'Hola, quiero informes de Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Llegada: ${ll}\nSalida: ${sa} (${no})\nHuéspedes: ${hu}\nMascotas: ${ma}`,grupo:'más de 8 (quisiera consultar si es posible)',sinMascotas:'no llevamos'},
-en:{noches:n=>`${n} ${n===1?'night':'nights'}`,personas:n=>`${n} ${n===1?'person':'people'}`,mas8:'more than 8 people',mascotas:n=>`${n} ${n===1?'pet':'pets'}`,
+  hola:'Hola, quiero informes de Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Llegada: ${ll}\nSalida: ${sa} (${no})\nHuéspedes: ${hu}\nMascotas: ${ma}`,grupo:'más de 6 (quisiera consultar si es posible)',sinMascotas:'no llevamos'},
+en:{noches:n=>`${n} ${n===1?'night':'nights'}`,personas:n=>`${n} ${n===1?'person':'people'}`,mas8:'more than 6 people',mascotas:n=>`${n} ${n===1?'pet':'pets'}`,
   cuenta:(i,n)=>`${i} of ${n}`,ampliar:t=>`Enlarge photo: ${t}`,vista:(i,t)=>`Enlarge view ${i} of ${t}`,
-  hola:'Hello, I’d like information about Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Check-in: ${ll}\nCheck-out: ${sa} (${no})\nGuests: ${hu}\nPets: ${ma}`,grupo:'more than 8 (I’d like to ask if it’s possible)',sinMascotas:'none'},
-fr:{noches:n=>`${n} ${n===1?'nuit':'nuits'}`,personas:n=>`${n} ${n===1?'personne':'personnes'}`,mas8:'plus de 8 personnes',mascotas:n=>`${n} ${n===1?'animal':'animaux'}`,
+  hola:'Hello, I’d like information about Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Check-in: ${ll}\nCheck-out: ${sa} (${no})\nGuests: ${hu}\nPets: ${ma}`,grupo:'more than 6 (I’d like to ask if it’s possible)',sinMascotas:'none'},
+fr:{noches:n=>`${n} ${n===1?'nuit':'nuits'}`,personas:n=>`${n} ${n===1?'personne':'personnes'}`,mas8:'plus de 6 personnes',mascotas:n=>`${n} ${n===1?'animal':'animaux'}`,
   cuenta:(i,n)=>`${i} sur ${n}`,ampliar:t=>`Agrandir la photo : ${t}`,vista:(i,t)=>`Agrandir la vue ${i} de ${t}`,
-  hola:'Bonjour, je souhaite des informations sur Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Arrivée : ${ll}\nDépart : ${sa} (${no})\nVoyageurs : ${hu}\nAnimaux : ${ma}`,grupo:'plus de 8 (j’aimerais savoir si c’est possible)',sinMascotas:'aucun'},
-zh:{noches:n=>`${n} 晚`,personas:n=>`${n} 人`,mas8:'8 人以上',mascotas:n=>`${n} 只宠物`,
+  hola:'Bonjour, je souhaite des informations sur Casa Chani.',msg:(ll,sa,no,hu,ma)=>`Arrivée : ${ll}\nDépart : ${sa} (${no})\nVoyageurs : ${hu}\nAnimaux : ${ma}`,grupo:'plus de 6 (j’aimerais savoir si c’est possible)',sinMascotas:'aucun'},
+zh:{noches:n=>`${n} 晚`,personas:n=>`${n} 人`,mas8:'6 人以上',mascotas:n=>`${n} 只宠物`,
   cuenta:(i,n)=>`${i} / ${n}`,ampliar:t=>`放大照片：${t}`,vista:(i,t)=>`放大 ${t} 景观 ${i}`,
-  hola:'您好，我想了解 Casa Chani 的信息。',msg:(ll,sa,no,hu,ma)=>`入住：${ll}\n退房：${sa}（${no}）\n人数：${hu}\n宠物：${ma}`,grupo:'8 人以上（想咨询是否可以）',sinMascotas:'无'}
+  hola:'您好，我想了解 Casa Chani 的信息。',msg:(ll,sa,no,hu,ma)=>`入住：${ll}\n退房：${sa}（${no}）\n人数：${hu}\n宠物：${ma}`,grupo:'6 人以上（想咨询是否可以）',sinMascotas:'无'}
 };
 let idioma='es';
 const tr=s=>idioma==='es'?s:(T[idioma][s]??s);
@@ -635,7 +635,7 @@ $('marco').addEventListener('touchend',e=>{
 
 /* Cotización por WhatsApp */
 const llega=$('llega'),sale=$('sale'),gente=$('gente-n'),nota=$('nota'),enviar=$('enviar');
-const pintaGente=()=>{const v=gente.value;gente.innerHTML=`<option value="">${tr('Elige')}</option>`+Array.from({length:8},(_,i)=>`<option value="${i+1}">${D[idioma].personas(i+1)}</option>`).join('')+`<option value="mas">${tr('Más de 8 (a consultar)')}</option>`;gente.value=v};
+const pintaGente=()=>{const v=gente.value;gente.innerHTML=`<option value="">${tr('Elige')}</option>`+Array.from({length:6},(_,i)=>`<option value="${i+1}">${D[idioma].personas(i+1)}</option>`).join('')+`<option value="mas">${tr('Más de 6 (a consultar)')}</option>`;gente.value=v};
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dia=s=>{const [a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
 const mas1=s=>{const d=dia(s);d.setDate(d.getDate()+1);return iso(d)};
@@ -649,6 +649,7 @@ const falla=()=>{
   if(sale.value<=llega.value)return[sale,tr('La salida debe ser después de la llegada.')];
   if(!gente.value)return[gente,tr('Elige cuántos huéspedes serán.')];
   if(!/^\d*$/.test(mascotas.value)||mascotas.validity.badInput)return[mascotas,tr('Escribe cuántas mascotas llevan, o 0 si no llevan.')];
+  if(+mascotas.value>2)return[mascotas,tr('Se aceptan máximo 2 mascotas.')];
   return null;
 };
 /* Mensaje de WhatsApp: en el idioma del huésped y, si no es español, también en español para el anfitrión */
